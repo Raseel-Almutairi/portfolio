@@ -12,6 +12,7 @@
 - Excel: the data quality line now warns when register rows were deleted or added (for example «عدد البنود في السجل 670 بدل 690»). Before, deleted rows lowered the figures with no warning.
 - Web: in the item details, «المصدر» is now «مصدر المخرجات المتوقعة», because it is the source of the expected outputs, not of the control text.
 - Sample data: CCC-2-2-P-1-6, TCC-2-2-1-1 and DCC-2-1-1-1 (access and accounts) are owned by «فريق الأمن السيبراني» instead of HR. The figures do not change.
+- Web: empty finding fields in the item details now say why («لا توجد ملاحظة: الضابط مطبق» or «لا توجد ملاحظة: عدم الانطباق معتمد») instead of showing blank.
 - Fix: when the link names a control set, the control-set list now shows it (it was empty). **ECC-2-15-4** follows the ECC-2:2024 controls document (page 21, with «دورياً»), the binding text; the guide wording (page 119) is a copy error and is kept in the item details, and the expected outputs still come from the guide.
 
 ## v1.5 (2026-11-27)

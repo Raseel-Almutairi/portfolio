@@ -82,6 +82,7 @@
 .gx-req-k { margin: 0 0 var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .gx-req-v { margin: 0; font-size: var(--cds-font-size-body); }
 .gx-req-v.is-none { color: var(--color-fg-muted); }
+.is-why { color: var(--color-fg-muted); }
 .gx-req .gx-req-v.is-none::after { content: 'لم يذكره الدليل لهذا الضابط'; }
 .gx-req-v[data-field="req_other"]:empty::after { content: 'لم يذكر الدليل نماذج أخرى لهذا الضابط'; color: var(--color-fg-muted); }
 .gx-req-v.is-need::before { content: '✓ '; color: var(--color-ok); font-weight: 600; }
@@ -838,7 +839,11 @@ dash.draw('dv', (el) => {
   const r = g.status === 'ok' && id ? g.data.find((x) => x.id === id) : null;
   el.dataset.where = 'id=' + enc(id || '');
   const v = r ? (r[el.dataset.field] || '') : '';
-  el.textContent = r ? v : '—';
+  /* empty finding fields say why they are empty */
+  const why = r && !v && ['gap', 'action', 'priority', 'gap_status', 'due'].includes(el.dataset.field)
+    ? (r.status === 'مطبق' ? 'لا توجد ملاحظة: الضابط مطبق' : r.status === 'لا ينطبق' && r.na_approved === true ? 'لا توجد ملاحظة: عدم الانطباق معتمد' : '') : '';
+  el.textContent = r ? (v || why) : '—';
+  el.classList.toggle('is-why', !!why);
   if (el.classList.contains('gx-req-v') && el.closest('.gx-req')) { el.classList.toggle('is-need', !!v); el.classList.toggle('is-none', !!r && !v); }
 });
 
