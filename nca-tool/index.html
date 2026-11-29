@@ -623,10 +623,18 @@ document.querySelector('.gx-tabs')?.addEventListener('keydown', (e) => { if (!['
 document.querySelectorAll('.gx-tab').forEach((b) => b.addEventListener('click', () => { showTab(b.dataset.tab); dash.setLink(b.dataset.tab); }));
 document.querySelectorAll('.gx-go-method').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); showTab('method'); dash.setLink('method'); }));
 /* the link keeps the tab and the chosen control set, e.g. #register&fw=ECC */
-const [fromHash, ...hashParts] = location.hash.slice(1).split('&');
-if (['overview', 'register', 'gaps', 'docs', 'refs', 'method'].includes(fromHash)) { showTab(fromHash); dash._tab = fromHash; }
-const hashFw = hashParts.map((x) => x.split('=')).find(([k]) => k === 'fw');
-if (hashFw && hashFw[1]) dash.setParams({ fw: 'NCA ' + decodeURIComponent(hashFw[1]) });
+const applyHash = () => {
+  const [tab, ...parts] = location.hash.slice(1).split('&');
+  if (['overview', 'register', 'gaps', 'docs', 'refs', 'method'].includes(tab)) { showTab(tab); dash._tab = tab; }
+  const f = parts.map((x) => x.split('=')).find(([k]) => k === 'fw');
+  const want = f && f[1] ? 'NCA ' + decodeURIComponent(f[1]) : null;
+  if ((dash.params().fw || null) !== want) dash.setParams({ fw: want, sel: null });
+  /* keep the control-set list in step with the link */
+  setTimeout(() => { if (window._fwsel) { const c = window.gxFw(); window._fwsel.value = c === ALL ? '' : c; } }, 0);
+};
+applyHash();
+/* a link edited or pasted into an open page (or back / forward) applies without a reload */
+window.addEventListener('hashchange', applyHash);
 
 /* filters that are not data */
 document.querySelectorAll('.gx-st').forEach((s) => s.addEventListener('change', () => dash.setParams({ st: s.value || null })));
@@ -668,7 +676,8 @@ dash.draw('fwsel', (sel) => {
   sel.replaceChildren(...rows.map((r) => new Option(r.framework, r.framework === ALL ? '' : r.framework)));
   const current = window.gxFw();  /* the link holds a short name (NCA TCC): show the full name in the list */
   sel.value = current === ALL ? '' : current;
-  sel.onchange = () => dash.setParams({ fw: sel.value || null, sel: null });
+  window._fwsel = sel;
+  sel.onchange = () => { dash.setParams({ fw: sel.value || null, sel: null }); dash.syncLink(); };
 });
 
 dash.draw('kpi', (el) => {

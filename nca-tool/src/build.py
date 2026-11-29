@@ -1,7 +1,7 @@
 """Builds nca-tool/index.html from one source.
 
 Run from this folder:  python build.py
-- controls.json : the 689 items (control text, sample status, evidence, approval of "not applicable", findings)
+- controls.json : the 690 items (control text, sample status, evidence, approval of "not applicable", findings)
 - guides.json   : NCA guides used as references
 - template.html : page layout, styles and logic (D3 is embedded, so the page loads nothing from the internet)
 - AS_OF         : the assessment date the demo is pinned to (empty = today in Riyadh time)

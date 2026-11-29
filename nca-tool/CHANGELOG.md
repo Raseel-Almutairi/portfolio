@@ -8,6 +8,7 @@
 - Sample data: the 87 target dates on a Friday or Saturday moved to the nearest working day (Friday → Thursday, Saturday → Sunday), and the owner of ECC-1-3-1 (cybersecurity policies) is now «فريق الأمن السيبراني». The figures do not change.
 - The Excel data quality line uses the right Arabic plural («6 قيم غير صالحة»), and searching «بانتظار» in the web finds the items awaiting approval.
 - The web link now keeps the chosen control set as well as the tab (for example `#register&fw=TCC`), so a copied link opens the same view.
+- A link changed on an open page (typed, pasted, or with back / forward) now applies without a reload, and choosing a control set from the list updates the link. The notes in src/README.md and build.py now say 690 items.
 - Fix: when the link names a control set, the control-set list now shows it (it was empty). **ECC-2-15-4** follows the ECC-2:2024 controls document (page 21, with «دورياً»), the binding text; the guide wording (page 119) is a copy error and is kept in the item details, and the expected outputs still come from the guide.
 
 ## v1.5 (2026-11-27)

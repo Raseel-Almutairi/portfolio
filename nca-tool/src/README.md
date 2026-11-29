@@ -4,7 +4,7 @@ One source, `controls.json`, feeds the web page, the Excel register and the Powe
 
 | File | What it is |
 |---|---|
-| `controls.json` | The 689 items: control text, sample status, evidence, approval of "not applicable" (`na_approved`), findings |
+| `controls.json` | The 690 items: control text, sample status, evidence, approval of "not applicable" (`na_approved`), findings |
 | `guides.json` | The NCA guides used as references |
 | `template.html` | The page layout, styles and logic. D3 is embedded, so the page loads nothing from the internet. |
 | `nca_logic.py` | The calculation rules in Python, used by the tests |
