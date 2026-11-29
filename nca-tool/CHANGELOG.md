@@ -9,6 +9,9 @@
 - The Excel data quality line uses the right Arabic plural («6 قيم غير صالحة»), and searching «بانتظار» in the web finds the items awaiting approval.
 - The web link now keeps the chosen control set as well as the tab (for example `#register&fw=TCC`), so a copied link opens the same view.
 - A link changed on an open page (typed, pasted, or with back / forward) now applies without a reload, and choosing a control set from the list updates the link. The notes in src/README.md and build.py now say 690 items.
+- Excel: the data quality line now warns when register rows were deleted or added (for example «عدد البنود في السجل 670 بدل 690»). Before, deleted rows lowered the figures with no warning.
+- Web: in the item details, «المصدر» is now «مصدر المخرجات المتوقعة», because it is the source of the expected outputs, not of the control text.
+- Sample data: CCC-2-2-P-1-6, TCC-2-2-1-1 and DCC-2-1-1-1 (access and accounts) are owned by «فريق الأمن السيبراني» instead of HR. The figures do not change.
 - Fix: when the link names a control set, the control-set list now shows it (it was empty). **ECC-2-15-4** follows the ECC-2:2024 controls document (page 21, with «دورياً»), the binding text; the guide wording (page 119) is a copy error and is kept in the item details, and the expected outputs still come from the guide.
 
 ## v1.5 (2026-11-27)

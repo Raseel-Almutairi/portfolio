@@ -144,6 +144,18 @@ with tempfile.TemporaryDirectory() as tmp:
 
 soffice = shutil.which("soffice") or shutil.which("libreoffice")
 if soffice:
+    # Rows deleted from the register must not pass silently: the data quality line says how many items are left
+    with tempfile.TemporaryDirectory() as tmp:
+        wb = load_workbook("../NCA_Compliance_Register_Sample.xlsx")
+        w_ = wb["01 سجل الضوابط - Register"]
+        for n in range(5, 25):
+            for col in range(1, 17):
+                if not (w_.cell(n, col).data_type == "f"):
+                    w_.cell(n, col).value = None
+        wb.save(os.path.join(tmp, "t.xlsx"))
+        subprocess.run([soffice, "--headless", "--convert-to", "xlsx", "--outdir", os.path.join(tmp, "o"), os.path.join(tmp, "t.xlsx")], check=True, capture_output=True, timeout=300)
+        b25 = load_workbook(os.path.join(tmp, "o", "t.xlsx"), data_only=True)["06 لوحة المؤشرات - Dashboard"]["B25"].value
+        check("deleted register rows are flagged in the data quality line", b25.startswith("تنبيه: عدد البنود في السجل 670 بدل 690"))
     # A target date pasted as text must not disappear: it is flagged in the findings sheet and in the data quality line
     with tempfile.TemporaryDirectory() as tmp:
         wb = load_workbook("../NCA_Compliance_Register_Sample.xlsx")
