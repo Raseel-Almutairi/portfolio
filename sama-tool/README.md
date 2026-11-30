@@ -6,15 +6,12 @@ A self-assessment of the 32 subdomains of the SAMA Cyber Security Framework (v1.
 
 **[Open the web demo](https://raseel-almutairi.github.io/portfolio/sama-tool/)** · sample data, display only
 
-## Files
+## Download
 
-| File | What it is |
-|---|---|
-| `SAMA_CSF_Assessment_Blank.xlsx` | Blank Excel tool, ready to use |
-| `SAMA_CSF_Assessment_Sample.xlsx` | Same tool with sample data, to see how it works |
-| `index.html` | The web demo (display only, sample data) |
-| `src/` | Data source and build scripts. `python build.py` builds the web page and both Excel files; `python tests.py` runs the tests |
-| `CHANGELOG.md` | Change log |
+- **[⬇ Download the blank Excel tool](https://github.com/Raseel-Almutairi/portfolio/raw/main/sama-tool/SAMA_CSF_Assessment_Blank.xlsx)** · ready to use
+- **[⬇ Download the sample Excel file](https://github.com/Raseel-Almutairi/portfolio/raw/main/sama-tool/SAMA_CSF_Assessment_Sample.xlsx)** · same tool with sample data, to see how it works
+
+Other files in this folder: `index.html` (the web demo), `src/` (data source and build scripts: `python build.py` builds everything, `python tests.py` runs the tests) and `CHANGELOG.md`.
 
 ## How it works
 
