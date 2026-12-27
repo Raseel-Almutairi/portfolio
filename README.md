@@ -8,7 +8,7 @@ A collection of my work in cybersecurity governance, risk and compliance. All da
 
 ---
 
-## 1. SAMA Cyber Security Framework Self-Assessment Tool
+## 1. SAMA Cyber Security Framework Maturity Self-Assessment Tool
 
 A self-assessment of the 32 subdomains of the SAMA Cyber Security Framework v1.0, using SAMA's own maturity model (levels 0 to 5, minimum required level 3). Every unmet criterion up to level 3 becomes an action in the action plan, linked to its control considerations, with three-stage escalation and a ready-to-send email.
 <img src="sama-tool/screenshot.png" alt="SAMA CSF self-assessment tool">
@@ -16,7 +16,7 @@ A self-assessment of the 32 subdomains of the SAMA Cyber Security Framework v1.0
 - [Open the tool](https://raseel-almutairi.github.io/portfolio/sama-tool/) · [Details](sama-tool/)
 - **Excel:** [Sample](https://raseel-almutairi.github.io/portfolio/sama-tool/SAMA_CSF_Assessment_Sample.xlsx) · [Blank](https://raseel-almutairi.github.io/portfolio/sama-tool/SAMA_CSF_Assessment_Blank.xlsx)
 
-## 2. NCA Controls Compliance Tracker
+## 2. NCA Cybersecurity Compliance Tracking & Assessment Tool
 
 A compliance tracker for 8 sets of NCA (National Cybersecurity Authority) controls, with findings, a corrective action plan, and the required documents and expected outputs for each control from the official guidelines.
 <img src="nca-tool/screenshot.png" alt="NCA compliance tracker">
