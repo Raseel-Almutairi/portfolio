@@ -45,6 +45,11 @@ extra = """
 td.t{min-width:260px;white-space:pre-line} td.w{min-width:200px;white-space:pre-line}
 .dl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px} .dl a{border:1px solid var(--line);border-radius:999px;padding:4px 12px;text-decoration:none;font-size:13px}
 .cnt{color:var(--muted);font-size:12.5px;margin:0 0 8px}
+h1 .ar{display:block;font-size:.8em;margin-top:4px;text-align:left}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:0}
+.tabs a{display:flex;flex-direction:column;align-items:center;text-align:center;white-space:normal;padding:10px 6px;line-height:1.3}
+.tabs a small{font-size:12px;margin-top:2px}
+@media (max-width:640px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 """
 html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -59,7 +64,7 @@ html = f"""<!DOCTYPE html>
 <main class="wrap">
 <header>
   <div class="eyebrow">Personal GRC Project · Raseel Almutairi · v2.0</div>
-  <h1>SAMA Cyber Security Framework Self-Assessment · <span dir="rtl" lang="ar">التقييم الذاتي لإطار ساما</span></h1>
+  <h1>SAMA Cyber Security Framework Self-Assessment<span class="ar" dir="rtl" lang="ar">التقييم الذاتي لإطار ساما للأمن السيبراني</span></h1>
   <p class="sub">Each of the 329 control items is rated with SAMA's maturity model (level 0 to 5) and compared with the required level. Management assesses, internal audit reviews, the owner responds to gaps, then SAMA reviews.</p>
   <div class="note">Personal initiative · sample data only</div>
   <button type="button" class="themebtn" id="themebtn" aria-label="Switch light or dark mode">Light mode</button>
@@ -75,7 +80,7 @@ html = f"""<!DOCTYPE html>
 }})();
 </script>
 <nav class="tabs" aria-label="Views">
-  <a href="#summary">Summary · الملخص</a><a href="#assessment">1. Self-Assessment · التقييم الذاتي</a><a href="#gaps">2. Gaps · الفجوات</a><a href="#how">How it works · طريقة العمل</a>
+  <a href="#summary">Summary<small dir="rtl" lang="ar">الملخص</small></a><a href="#assessment">1. Self-Assessment<small dir="rtl" lang="ar">التقييم الذاتي</small></a><a href="#gaps">2. Gaps<small dir="rtl" lang="ar">الفجوات</small></a><a href="#how">How it works<small dir="rtl" lang="ar">طريقة العمل</small></a>
 </nav>
 
 <section class="view" id="v-summary">
