@@ -151,7 +151,20 @@ h1 .ar{display:block;font-size:.8em;margin-top:4px;text-align:left}
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:0}
 .tabs a{display:flex;flex-direction:column;align-items:center;text-align:center;white-space:normal;padding:10px 6px;line-height:1.3}
 .tabs a small{font-size:12px;margin-top:2px}
-@media (max-width:640px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cards{display:none;gap:10px}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--panel2);display:grid;gap:8px}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.card .top b{font-family:var(--mono);font-size:14px}
+.card .meta{display:flex;gap:6px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.card .meta span{border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.card p{margin:0;font-size:13.5px;white-space:pre-line}
+.card .f{font-size:13px;white-space:pre-line} .card .f em{display:block;font-style:normal;color:var(--muted);font-size:12px;margin-bottom:1px}
+.more{font:inherit;font-size:13px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;justify-self:center}
+@media (max-width:640px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tw.big{display:none} .cards{display:grid}
+ .subtab th:nth-child(3),.subtab td:nth-child(3),.subtab th:nth-child(4),.subtab td:nth-child(4),.subtab th:nth-child(5),.subtab td:nth-child(5),.subtab th:nth-child(7),.subtab td:nth-child(7){display:none}
+ .subtab th:nth-child(6){font-size:0} .subtab th:nth-child(6)::after{content:"Level";font-size:12px}
+ .subtab .st{white-space:normal;border-radius:8px} .subtab th,.subtab td{padding:8px 6px} .subtab td:nth-child(8){min-width:96px} .ph h2{font-size:15px} .k4{grid-template-columns:repeat(2,minmax(0,1fr))} .kpi b{font-size:22px}}
 </style>
 </head>
 <body>
@@ -182,7 +195,7 @@ h1 .ar{display:block;font-size:.8em;margin-top:4px;text-align:left}
   <div class="panel"><div class="ph"><h2>Subdomains by status · المجالات الفرعية حسب الحالة</h2><p>A subdomain meets the required level only when all of its controls do</p></div>
     <div class="donut"><svg viewBox="0 0 42 42" width="190" height="190" role="img" id="dn"></svg><div class="leg" id="leg"></div></div></div>
   <div class="panel"><div class="ph"><h2>Details by subdomain · التفاصيل حسب المجال الفرعي</h2><p>Current level = the lowest level among its controls</p></div>
-    <div class="tw" style="max-height:none"><table><thead><tr><th>ID</th><th>Subdomain</th><th>Controls</th><th>At required level</th><th>Gaps</th><th>Current level</th><th>Required</th><th>Status</th></tr></thead><tbody id="subt"></tbody></table></div></div>
+    <div class="tw" style="max-height:none"><table class="subtab"><thead><tr><th>ID</th><th>Subdomain</th><th>Controls</th><th>At required level</th><th>Gaps</th><th>Current level</th><th>Required</th><th>Status</th></tr></thead><tbody id="subt"></tbody></table></div></div>
 </section>
 
 <section class="view" id="v-assessment">
@@ -190,14 +203,14 @@ h1 .ar{display:block;font-size:.8em;margin-top:4px;text-align:left}
     <div class="filters" id="fd" role="group" aria-label="Filter by domain"></div>
     <div class="filters" id="fi" role="group" aria-label="Filter by internal audit result" style="margin-top:8px"></div>
     <p class="cnt" id="ca" aria-live="polite"></p>
-    <div class="tw"><table><thead><tr><th>Control</th><th>Requirement</th><th>Required</th><th>Level</th><th>Justification</th><th>Evidence</th><th>Internal audit</th><th>Gap found</th></tr></thead><tbody id="at"></tbody></table></div></div>
+    <div class="cards" id="acards"></div><div class="tw big"><table><thead><tr><th>Control</th><th>Requirement</th><th>Required</th><th>Level</th><th>Justification</th><th>Evidence</th><th>Internal audit</th><th>Gap found</th></tr></thead><tbody id="at"></tbody></table></div></div>
 </section>
 
 <section class="view" id="v-gaps">
   <div class="panel"><div class="ph"><h2>Gaps and responses · الفجوات والردود</h2><p>Respond within about one week: more evidence, or a corrective plan with a date and priority</p></div>
     <div class="filters" id="fp" role="group" aria-label="Filter by priority"></div>
     <p class="cnt" id="cg" aria-live="polite"></p>
-    <div class="tw"><table><thead><tr><th>Control</th><th>Required</th><th>Level after review</th><th>Result</th><th>Gap found</th><th>Deadline</th><th>Response: evidence</th><th>Corrective plan</th><th>Priority</th><th>Status</th><th>SAMA observation</th></tr></thead><tbody id="gt"></tbody></table></div></div>
+    <div class="cards" id="gcards"></div><div class="tw big"><table><thead><tr><th>Control</th><th>Required</th><th>Level after review</th><th>Result</th><th>Gap found</th><th>Deadline</th><th>Response: evidence</th><th>Corrective plan</th><th>Priority</th><th>Status</th><th>SAMA observation</th></tr></thead><tbody id="gt"></tbody></table></div></div>
 </section>
 
 <section class="view" id="v-how">
@@ -252,9 +265,22 @@ function ra(){const a=I.filter(x=>(fd==="all"||x.dom===fd)&&(fi==="all"||(fi==="
 function rg(){const a=I.filter(x=>"AR".includes(cls(x.res))&&(fp==="all"||(fp==="none"?!x.pri:x.pri===fp)));
  $("#cg").textContent=a.length+" gaps";
  $("#gt").innerHTML=a.map(x=>`<tr><td class="m">${esc(x.no)}</td><td class="m">${x.req}</td><td class="m">${x.after}</td><td>${tag(x.res)}</td><td class="w">${esc(x.gap)}</td><td class="m">${esc(x.due)}</td><td class="w">${esc(x.resp)}</td><td class="w">${esc(x.plan)}</td><td>${x.pri?`<span class="st ${x.pri==="P1"?"R":x.pri==="P2"?"A":"X"}">${x.pri}</span>`:""}</td><td class="w">${esc(x.st)}</td><td class="w">${x.obs?esc(x.obs)+(x.sama!==""?" (level "+x.sama+")":""):""}</td></tr>`).join("");}
-chips($("#fd"),[["all","All domains"],...D.doms.map(d=>[d,d])],()=>fd,v=>fd=v,ra);
-chips($("#fi"),[["all","All"],["ok","Satisfactory"],["no","Evidence not sufficient"]],()=>fi,v=>fi=v,ra);
-chips($("#fp"),[["all","All"],["P1","P1"],["P2","P2"],["P3","P3"],["none","No plan yet"]],()=>fp,v=>fp=v,rg);
+chips($("#fd"),[["all","All domains"],...D.doms.map(d=>[d,d])],()=>fd,v=>{fd=v;al=LIM},()=>ra());
+chips($("#fi"),[["all","All"],["ok","Satisfactory"],["no","Evidence not sufficient"]],()=>fi,v=>{fi=v;al=LIM},()=>ra());
+chips($("#fp"),[["all","All"],["P1","P1"],["P2","P2"],["P3","P3"],["none","No plan yet"]],()=>fp,v=>{fp=v;gl=LIM},()=>rg());
+const F=(k,v)=>v===""||v==null?"":`<div class="f"><em>${k}</em>${esc(v)}</div>`;
+const LIM=30; let al=LIM, gl=LIM;
+function acard(x){return `<div class="card"><div class="top"><b>${esc(x.no)}</b>${tag(x.res)}</div>
+ <div class="meta"><span>Required ${x.req}</span><span>Level ${x.lvl}</span>${x.ial!==""?`<span>Audit level ${x.ial}</span>`:""}</div>
+ <p>${esc(x.text)}</p>${x.why?F("Justification · التبرير",x.why):'<div class="f"><em>Justification · التبرير</em><span class="st R">No justification</span></div>'}${F("Evidence · الأدلة",x.ev)}
+ ${x.ia?`<div class="f"><em>Internal audit · المراجعة الداخلية</em><span class="st ${x.ia.startsWith("Satisfactory")?"G":"R"}">${esc(x.ia)}</span></div>`:""}${F("Gap found · الفجوة",x.gap)}</div>`}
+function gcard(x){return `<div class="card"><div class="top"><b>${esc(x.no)}</b>${tag(x.res)}</div>
+ <div class="meta"><span>Required ${x.req}</span><span>After review ${x.after}</span>${x.pri?`<span class="st ${x.pri==="P1"?"R":x.pri==="P2"?"A":"X"}">${x.pri}</span>`:""}${x.due?`<span>Deadline ${esc(x.due)}</span>`:""}</div>
+ ${F("Gap found · الفجوة",x.gap)}${F("Response: evidence · الرد بالأدلة",x.resp)}${F("Corrective plan · الخطة التصحيحية",x.plan)}${F("Status · الحالة",x.st)}${x.obs?F("SAMA observation · ملاحظة ساما",x.obs+(x.sama!==""?" (level "+x.sama+")":"")):""}</div>`}
+function more(list,n,id,fn,inc){const el=$(id);el.innerHTML=list.slice(0,n).map(fn).join("")+(list.length>n?`<button type="button" class="more">Show more (${list.length-n} left)</button>`:"");const b=el.querySelector(".more");if(b)b.onclick=inc}
+const _ra=ra, _rg=rg;
+ra=function(){_ra();const a=I.filter(x=>(fd==="all"||x.dom===fd)&&(fi==="all"||(fi==="no"?x.ia.startsWith("Evidence"):x.ia.startsWith("Satisfactory"))));more(a,al,"#acards",acard,()=>{al+=LIM;ra()})};
+rg=function(){_rg();const a=I.filter(x=>"AR".includes(cls(x.res))&&(fp==="all"||(fp==="none"?!x.pri:x.pri===fp)));more(a,gl,"#gcards",gcard,()=>{gl+=LIM;rg()})};
 ra(); rg();
 const V=["summary","assessment","gaps","how"];
 function show(){const h=location.hash.replace("#","");const v=V.includes(h)?h:"summary";V.forEach(x=>$("#v-"+x).classList.toggle("on",x===v));document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+v?"page":"false"))}
