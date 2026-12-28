@@ -27,4 +27,8 @@ A new tool, built from scratch after feedback from a banking GRC practitioner. V
 ### Removed from v1
 
 - Yes / No criteria, the generated action plan, emails, escalation stages and risk acceptance.
-- The web page. v2 is Excel only for now.
+- The v1 web page views (framework, controls, action plan).
+
+### Web view
+
+- `index.html`: a read-only view of the sample file with the summary, the self-assessment, the gaps and how it works. Built from the Excel file by `src/build_web.py`.

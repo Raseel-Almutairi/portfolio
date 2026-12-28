@@ -6,6 +6,10 @@ A simpler, new version of my [SAMA CSF tool](../sama-tool/). It follows how a se
 
 <img src="screenshot.png" alt="Cover and summary of the SAMA CSF self-assessment tool v2.0">
 
+## Open
+
+- **[Open the web view](https://raseel-almutairi.github.io/portfolio/sama-tool-v2/)** · the sample data, read-only
+
 ## Download
 
 - **[⬇ Blank Excel tool](https://github.com/Raseel-Almutairi/portfolio/raw/main/sama-tool-v2/SAMA_CSF_Self_Assessment_Blank.xlsx)** · ready to use
@@ -42,6 +46,6 @@ Full list: [CHANGELOG.md](CHANGELOG.md). Version 1 stays available in [sama-tool
 
 - The control text is taken from the SAMA Cyber Security Framework (v1.0, May 2017). SAMA's questionnaire is not published, so the items come from splitting each control consideration into its a, b, c parts.
 - The review stages follow the process described to me by a banking GRC practitioner. The response period, priorities and layout are my own design, not SAMA's.
-- `src/build.py` builds both files: `python build.py`.
+- `src/build.py` builds both Excel files and `src/build_web.py` builds the web page: `python build.py && python build_web.py`.
 
 **Disclaimer:** a personal initiative for learning and practice. It does not represent SAMA or any organization, and the sample data is fictional.
