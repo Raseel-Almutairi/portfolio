@@ -2,6 +2,8 @@
 
 # SAMA Cyber Security Framework Maturity Self-Assessment Tool
 
+> A newer version is available: **[v2.0](../sama-tool-v2/)**, assessed per control item with internal audit and SAMA review stages. This page describes version 1.
+
 A self-assessment of the 32 subdomains of the SAMA Cyber Security Framework (v1.0), built on SAMA's own maturity model: each subdomain gets a level from 0 to 5, and the minimum required is level 3.
 
 **[Open the web demo](https://raseel-almutairi.github.io/portfolio/sama-tool/)** · sample data, display only

@@ -1,0 +1,34 @@
+# Changelog: SAMA CSF Self-Assessment tool v2
+
+## v2.0 (2026-12-28)
+
+A new tool, built from scratch after feedback from a banking GRC practitioner. Version 1 (v1.6) stays in [sama-tool](../sama-tool/).
+
+### Method
+
+- **Per control item:** 329 items (the a, b, c parts of SAMA's 149 control considerations), instead of 32 subdomains with 14 Yes / No criteria each.
+- **Level entered directly** from 0 to 5 (SAMA Table 1), with the justification first and the evidence in a separate column.
+- **Missing justification or evidence** makes the control a gap, counted as level 0.
+- **Required level** is 3, and 4 for banks in 3.3.14 to 3.3.17. For other organizations, 3.2.3, 3.3.12 and 3.3.13 are not applicable.
+
+### Review stages
+
+1. Self-assessment by management.
+2. Internal audit: Satisfactory, or Evidence not sufficient with the gap found and its own level if different.
+3. The owner responds within about one week: more evidence (internal audit re-reviews), or a corrective action plan with a target date and priority P1 to P3.
+4. SAMA: level and observation, answered the same way.
+
+### Layout
+
+- 4 sheets: Cover, Self-Assessment, Gaps, Summary. Bilingual headers (English and Arabic).
+- Result labels compare the level with the required level: Meets required level, 1 level below, 2+ levels below, No justification, No evidence, Evidence not sufficient, Not applicable.
+- Summary: four numbers, one chart of subdomains by status, and one table of the 32 subdomains.
+
+### Removed from v1
+
+- Yes / No criteria, the generated action plan, emails, escalation stages and risk acceptance.
+- The v1 web page views (framework, controls, action plan).
+
+### Web view
+
+- `index.html`: a read-only view of the sample file with the summary, the self-assessment, the gaps and how it works. Built from the Excel file by `src/build_web.py`.
