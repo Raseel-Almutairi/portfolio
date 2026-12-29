@@ -114,7 +114,7 @@ for dom, sid, sname in subs:
         for k in range(1, ncol + 1): ws.cell(r, k).fill = BAND; ws.cell(r, k).border = BOX
         ws.row_dimensions[r].height = 22
     r += 1
-    for s_id, cno, text in [x for x in items if x[0] == sid]:
+    for idx, (s_id, cno, text) in enumerate([x for x in items if x[0] == sid]):
         asw.cell(r, 1, cno); asw.cell(r, 2, text)
         asw.cell(r, 3, f'=IF(AND({SM}!$C$5="Bank",OR(K{r}="3.3.14",K{r}="3.3.15",K{r}="3.3.16",K{r}="3.3.17")),4,3)')
         asw.cell(r, 11, sid); asw.cell(r, 12, dom)
@@ -139,16 +139,23 @@ for dom, sid, sname in subs:
             ev = {2: f"Draft {short}, not approved yet\n{impl}",
                   3: f"{doc}\n{impl}\nQuarterly KPI report, Q3 2026: {kpi}",
                   4: f"{doc}\n{impl}\nQuarterly KPI report, Q3 2026: {kpi}\nKRI dashboard with trend, Q1 to Q3 2026: {kri}\nEffectiveness review report 2026"}[lvl]
-            if random.random() < 0.03: why = None
-            asw.cell(r, 5, why); asw.cell(r, 6, f"{ev}\nFolder: \\\\GRC\\SAMA\\{sid}\\{cno.replace(' ', '')}")
+            random.random()  # keeps the sample sequence stable
+            blank = (sid, idx) in (("3.3.10", 2), ("3.4.3", 4))   # two controls not filled in yet
+            if blank:
+                why = None
+            else:
+                asw.cell(r, 6, f"{ev}\nFolder: \\\\GRC\\SAMA\\{sid}\\{cno.replace(' ', '')}")
+            asw.cell(r, 5, why)
             ia = None
-            if lvl >= 3 and random.random() < 0.1:
+            if blank:
+                asw.cell(r, 7, IANO); asw.cell(r, 9, "No justification or evidence submitted.")
+            if not blank and lvl >= 3 and random.random() < 0.1:
                 ia = lvl - 1
                 asw.cell(r, 7, IANO)
                 if random.random() < 0.8: asw.cell(r, 8, ia)
                 asw.cell(r, 9, random.choice(["KPI report covers one quarter only.", "Procedure is still a draft.",
                                               "Evidence does not cover all systems.", "No KRI trend reporting."]))
-            else:
+            elif not blank:
                 asw.cell(r, 7, IAOK)
             fin = ia if ia is not None else lvl
             sama = False
