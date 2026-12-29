@@ -3,7 +3,7 @@
 ## v2.0.2 (2026-12-29)
 
 - The required level is fixed: 3 for all controls and 4 for 3.3.14 to 3.3.17. The organization type choice (Bank / Other) and the Not applicable status were removed.
-- Governance (3.1.1) sample: a short topic, justification and evidence written for each control.
+- Sample data: every one of the 329 controls has its own short topic (English and Arabic), justification and evidence, kept in `src/controls_sample.py`. Internal audit notes, SAMA observations and corrective plans refer to the control and its evidence, with an owner and target date.
 
 ## v2.0.1 (2026-12-29)
 

@@ -134,8 +134,9 @@ for dom, sid, sname in subs:
             doc, impls, kpi, kri = EV[sid]
             impl = impls[sum(map(ord, cno)) % 2]
             short = doc.split(" (")[0]
-            if cno in CS:
-                _, _, proof, docs = CS[cno]
+            topic, _, proof, docs = CS[cno]
+            owner = {"3.1": "CISO office", "3.2": "Cyber risk and compliance", "3.3": "IT and cyber security operations", "3.4": "Procurement and third party risk"}[sid[:3]]
+            if True:
                 P = proof[0].upper() + proof[1:]
                 why = {2: f"Level 2: {P}, but it is not yet written in an approved document, so it cannot be level 3.",
                        3: f"Level 3: {P}. This is formally approved, applied in practice, and reported to the committee every quarter.",
@@ -164,8 +165,11 @@ for dom, sid, sname in subs:
                 ia = lvl - 1
                 asw.cell(r, 7, IANO)
                 if random.random() < 0.8: asw.cell(r, 8, ia)
-                asw.cell(r, 9, random.choice(["KPI report covers one quarter only.", "Procedure is still a draft.",
-                                              "Evidence does not cover all systems.", "No KRI trend reporting."]))
+                notes = [f'Only the Q3 2026 KPI report was provided; Q1 and Q2 are missing for "{topic}".',
+                         f"{docs[0]} was provided without the signature page or approval date.",
+                         f"{docs[-1]}: only Q3 2026 records were provided, not the full year."]
+                if lvl == 4: notes.append(f'No KRI trend report was provided for "{topic}".')
+                asw.cell(r, 9, random.choice(notes))
             elif not blank:
                 asw.cell(r, 7, IAOK)
             fin = ia if ia is not None else lvl
@@ -173,14 +177,17 @@ for dom, sid, sname in subs:
             if fin >= req and random.random() < 0.04:
                 fin = fin - 1; sama = True
                 gw.cell(r, 13, fin)
-                gw.cell(r, 14, random.choice(["KRI thresholds not approved by the committee.", "Policy review is overdue."]))
+                gw.cell(r, 14, random.choice([f"{docs[0]}: the approval is not shown in committee minutes.",
+                                              f"{docs[-1]}: the latest records are older than 12 months."]))
             if fin < req or why is None:
                 gw.cell(r, 8, random.choice([datetime.datetime(2026, 12, 20), datetime.datetime(2027, 1, 3)]))
                 if ia is not None and random.random() < 0.4:
-                    gw.cell(r, 9, "Approved procedure and two quarterly KPI reports attached.\nFolder: \\\\GRC\\SAMA\\response")
+                    gw.cell(r, 9, f"Signed {docs[0]} and the Q1 and Q2 2026 KPI reports attached.\nFolder: \\\\GRC\\SAMA\\Response\\{cno.replace(' ', '')}")
                 elif random.random() < 0.75:
-                    gw.cell(r, 10, random.choice(["Approve the procedure · 2027-02-28", "Start quarterly KPI reporting · 2027-03-31",
-                                                  "Define KRIs with thresholds · 2027-04-30", "Extend to all systems · 2027-05-31"]))
+                    gw.cell(r, 10, random.choice([f"Get {docs[0]} signed and approved by the committee · Owner: {owner} · 2027-02-28",
+                                                  f'Start quarterly KPI reporting for "{topic}" · Owner: {owner} · 2027-03-31',
+                                                  f'Define a KRI with an approved threshold for "{topic}" · Owner: {owner} · 2027-04-30',
+                                                  f"Extend {docs[-1][0].lower() + docs[-1][1:]} to all systems in scope · Owner: {owner} · 2027-05-31"]))
                     gw.cell(r, 11, "P1" if (sid in BANK4 and random.random() < 0.4) or fin <= req - 2 else random.choice(["P2", "P2", "P3"]))
         for k in range(1, len(sa_cols) + 1):
             c = asw.cell(r, k); c.border = BOX; c.font = fnt(9.5, k == 1)
