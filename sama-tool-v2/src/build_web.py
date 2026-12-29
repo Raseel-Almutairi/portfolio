@@ -99,7 +99,7 @@ html = f"""<!DOCTYPE html>
 }})();
 </script>
 <nav class="tabs" aria-label="Views">
-  <a href="#assessment">1. Self-Assessment<small dir="rtl" lang="ar">التقييم الذاتي</small></a><a href="#gaps">2. Gaps<small dir="rtl" lang="ar">الفجوات</small></a><a href="#summary">3. Summary<small dir="rtl" lang="ar">الملخص</small></a><a href="#how">How it works<small dir="rtl" lang="ar">طريقة العمل</small></a>
+  <a href="#how">How it works<small dir="rtl" lang="ar">طريقة العمل</small></a><a href="#assessment">1. Self-Assessment<small dir="rtl" lang="ar">التقييم الذاتي</small></a><a href="#gaps">2. Gaps<small dir="rtl" lang="ar">الفجوات</small></a><a href="#summary">3. Summary<small dir="rtl" lang="ar">الملخص</small></a>
 </nav>
 
 <section class="view" id="v-summary">
@@ -195,8 +195,8 @@ const _ra=ra, _rg=rg;
 ra=function(){{_ra();const a=I.filter(x=>(fd==="all"||x.dom===fd)&&(fi==="all"||(fi==="no"?x.ia.startsWith("Evidence"):x.ia.startsWith("Satisfactory"))));more(a,al,"#acards",acard,()=>{{al+=LIM;ra()}})}};
 rg=function(){{_rg();const a=I.filter(x=>"AR".includes(cls(x.res))&&(fp==="all"||(fp==="none"?!x.pri:x.pri===fp)));more(a,gl,"#gcards",gcard,()=>{{gl+=LIM;rg()}})}};
 ra(); rg();
-const V=["assessment","gaps","summary","how"];
-function show(){{const h=location.hash.replace("#","");const v=V.includes(h)?h:"assessment";V.forEach(x=>$("#v-"+x).classList.toggle("on",x===v));document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+v?"page":"false"))}}
+const V=["how","assessment","gaps","summary"];
+function show(){{const h=location.hash.replace("#","");const v=V.includes(h)?h:"how";V.forEach(x=>$("#v-"+x).classList.toggle("on",x===v));document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+v?"page":"false"))}}
 window.addEventListener("hashchange",show);show();
 </script>
 </body>
