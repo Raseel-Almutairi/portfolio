@@ -1,5 +1,9 @@
 # Changelog: SAMA CSF Self-Assessment tool v2
 
+## v2.0.3 (2026-12-29)
+
+- Gaps sheet is now the SAMA stage only, and shows gaps only (a filter hides controls that meet the required level): result, SAMA level, SAMA observation, SAMA response deadline, then the response (supporting evidence, or a corrective plan with date and priority) and the status. Internal audit stays in the Self-Assessment sheet as an independent check before the submission.
+
 ## v2.0.2 (2026-12-29)
 
 - The required level is fixed: 3 for all controls and 4 for 3.3.14 to 3.3.17. The organization type choice (Bank / Other) and the Not applicable status were removed.
