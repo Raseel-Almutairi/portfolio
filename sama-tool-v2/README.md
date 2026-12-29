@@ -2,7 +2,7 @@
 
 # SAMA Cyber Security Framework Self-Assessment Tool · v2.0
 
-A simpler, new version of my [SAMA CSF tool](../sama-tool/). It follows how a self-assessment actually runs in a bank: management assesses each control, internal audit reviews it, the owner responds to gaps, then SAMA reviews.
+A simpler, new version of my [SAMA CSF tool](../sama-tool/). It follows how a self-assessment actually runs in a bank: GRC assesses each control, internal audit checks it independently before the submission, SAMA reviews and writes observations with a deadline, and the bank responds.
 
 <img src="screenshot.png" alt="Cover and summary of the SAMA CSF self-assessment tool v2.0">
 
@@ -21,7 +21,7 @@ A simpler, new version of my [SAMA CSF tool](../sama-tool/). It follows how a se
 |---|---|
 | Cover | Title, version and links to the sheets |
 | 1. Self-Assessment | 329 control items with SAMA's official text. Management enters the level (0 to 5), the justification, then the evidence. Internal audit enters Satisfactory or Evidence not sufficient, the gap found, and its own level if different. |
-| 2. Gaps | The result of each control against the required level. For each gap the owner has about one week to respond, with more evidence or a corrective action plan with a target date and priority (P1 to P3). After the submission, SAMA's level and observation are entered and answered the same way. |
+| 2. Gaps | The SAMA stage, showing gaps only. For each gap: the result, SAMA's observation, its level if lower, and its response deadline. The bank responds with supporting evidence or, if it has none, a corrective action plan with a target date and priority (P1 to P3). |
 | 3. Summary | Four numbers (controls, at the required level, gaps, %), a chart of the 32 subdomains by status, and one table with the current and required level of each subdomain. |
 
 ## Rating rules

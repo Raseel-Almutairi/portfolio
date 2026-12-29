@@ -10,7 +10,7 @@ A collection of my work in cybersecurity governance, risk and compliance. All da
 
 ## 1. SAMA Cyber Security Framework Self-Assessment Tool · v2.0 (new)
 
-A new, simpler version that follows the real review process: management assesses each of the 329 control items (level 0 to 5, justification, then evidence), internal audit reviews, the owner responds to gaps with evidence or a corrective plan, then SAMA reviews. Bilingual, 4 sheets.
+A new, simpler version that follows the real review process: management assesses each of the 329 control items (level 0 to 5, justification, then evidence), internal audit checks it before the submission, then SAMA reviews and the bank responds to each observation with evidence or a corrective plan. Bilingual, 4 sheets.
 <img src="sama-tool-v2/screenshot.png" alt="SAMA CSF self-assessment tool v2.0">
 
 - [Open the tool](https://raseel-almutairi.github.io/portfolio/sama-tool-v2/) · [Details](sama-tool-v2/) · [What changed](sama-tool-v2/CHANGELOG.md)
@@ -47,7 +47,7 @@ A compliance tracker for 8 sets of NCA (National Cybersecurity Authority) contro
 
 ### 1. أداة التقييم الذاتي لإطار ساما للأمن السيبراني · الإصدار 2.0 (جديد)
 
-إصدار جديد وأبسط يمشي على خطوات المراجعة الفعلية: الإدارة تقيّم كل بند من البنود الـ329 (المستوى من 0 إلى 5، والتبرير، وبعده الأدلة)، والمراجعة الداخلية تراجع، وصاحب الضابط يرد على الفجوات بأدلة أو خطة تصحيحية، وبعدها ساما تراجع. بالعربي والإنجليزي، في 4 شيتات.
+إصدار جديد وأبسط يمشي على خطوات المراجعة الفعلية: الإدارة تقيّم كل بند من البنود الـ329 (المستوى من 0 إلى 5، والتبرير، وبعده الأدلة)، والمراجعة الداخلية تتحقق قبل التسليم، وبعدها ساما تراجع، والبنك يرد على كل ملاحظة بأدلة أو خطة تصحيحية. بالعربي والإنجليزي، في 4 شيتات.
 
 - [عرض الأداة](https://raseel-almutairi.github.io/portfolio/sama-tool-v2/) · [التفاصيل](sama-tool-v2/README_AR.md) · [وش تغيّر](sama-tool-v2/CHANGELOG.md)
 - **Excel:** [نموذجي](https://github.com/Raseel-Almutairi/portfolio/raw/main/sama-tool-v2/SAMA_CSF_Self_Assessment_Sample.xlsx) · [فارغ](https://github.com/Raseel-Almutairi/portfolio/raw/main/sama-tool-v2/SAMA_CSF_Self_Assessment_Blank.xlsx)

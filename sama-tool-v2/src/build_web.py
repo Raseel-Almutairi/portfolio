@@ -20,8 +20,8 @@ for r in range(6, sa.max_row + 1):
     items.append(dict(no=v(sa.cell(r, 1)), text=v(sa.cell(r, 2)), req=v(sa.cell(r, 3)), lvl=v(sa.cell(r, 4)),
         why=v(sa.cell(r, 5)), ev=v(sa.cell(r, 6)), ia=v(sa.cell(r, 7)).split(" · ")[0] if v(sa.cell(r, 7)) else "",
         ial=v(sa.cell(r, 8)), gap=v(sa.cell(r, 9)), sid=v(sa.cell(r, 11)), dom=v(sa.cell(r, 12)),
-        after=v(gp.cell(r, 4)), res=v(gp.cell(r, 7)), due=v(gp.cell(r, 8)), resp=v(gp.cell(r, 9)), plan=v(gp.cell(r, 10)),
-        pri=v(gp.cell(r, 11)), st=v(gp.cell(r, 12)), sama=v(gp.cell(r, 13)), obs=v(gp.cell(r, 14))))
+        after=v(gp.cell(r, 4)), res=v(gp.cell(r, 5)), sama=v(gp.cell(r, 6)), obs=v(gp.cell(r, 7)), due=v(gp.cell(r, 8)), resp=v(gp.cell(r, 9)),
+        plan=v(gp.cell(r, 10)), pri=v(gp.cell(r, 11)), st=v(gp.cell(r, 12))))
     t = CS.get(items[-1]["no"]); items[-1]["ten"], items[-1]["tar"] = (t[0], t[1]) if t else ("", "")
 assert len(items) == 329, len(items)
 subs = []
@@ -84,7 +84,7 @@ html = f"""<!DOCTYPE html>
 <header>
   <div class="eyebrow">Personal GRC Project · Raseel Almutairi · v2.0</div>
   <h1>SAMA Cyber Security Framework Self-Assessment<span class="ar" dir="rtl" lang="ar">التقييم الذاتي لإطار ساما للأمن السيبراني</span></h1>
-  <p class="sub">Each of the 329 control items is rated with SAMA's maturity model (level 0 to 5) and compared with the required level. Management assesses, internal audit reviews, the owner responds to gaps, then SAMA reviews.</p>
+  <p class="sub">Each of the 329 control items is rated with SAMA's maturity model (level 0 to 5) and compared with the required level. GRC assesses, internal audit checks before the submission, SAMA reviews with observations and a deadline, and the bank responds.</p>
   <div class="note">Personal initiative · sample data only</div>
   <button type="button" class="themebtn" id="themebtn" aria-label="Switch light or dark mode">Light mode</button>
   <div class="dl"><a href="SAMA_CSF_Self_Assessment_Blank.xlsx">⬇ Blank Excel tool</a><a href="SAMA_CSF_Self_Assessment_Sample.xlsx">⬇ Sample Excel file</a><a href="../sama-tool/">Version 1</a></div>
@@ -119,19 +119,19 @@ html = f"""<!DOCTYPE html>
 </section>
 
 <section class="view" id="v-gaps">
-  <div class="panel"><div class="ph"><h2>Gaps and responses · الفجوات والردود</h2><p>Respond within about one week: more evidence, or a corrective plan with a date and priority</p></div>
+  <div class="panel"><div class="ph"><h2>Gaps: SAMA review · الفجوات: مراجعة ساما</h2><p>SAMA writes its observation and a deadline. Respond with supporting evidence, or a corrective plan with a date and priority</p></div>
     <div class="filters" id="fp" role="group" aria-label="Filter by priority"></div>
     <p class="cnt" id="cg" aria-live="polite"></p>
-    <div class="cards" id="gcards"></div><div class="tw big"><table><thead><tr><th>Control</th><th>Requirement</th><th>Required</th><th>Level after review</th><th>Result</th><th>Gap found</th><th>Deadline</th><th>Response: evidence</th><th>Corrective plan</th><th>Priority</th><th>Status</th><th>SAMA observation</th></tr></thead><tbody id="gt"></tbody></table></div></div>
+    <div class="cards" id="gcards"></div><div class="tw big"><table><thead><tr><th>Control</th><th>Requirement</th><th>Required</th><th>Submitted level</th><th>Result</th><th>SAMA observation</th><th>SAMA deadline</th><th>Response: evidence</th><th>Corrective plan</th><th>Priority</th><th>Status</th></tr></thead><tbody id="gt"></tbody></table></div></div>
 </section>
 
 <section class="view" id="v-how">
   <div class="panel"><div class="ph"><h2>The review process · مراحل المراجعة</h2></div>
     <div class="flow">
       <div><b>Self-assessment</b><p>Management sets the level (0 to 5), writes why it deserves it, then links the evidence.</p></div>
-      <div><b>Internal audit</b><p>Satisfactory, or Evidence not sufficient with the gap found and its own level if different.</p></div>
-      <div><b>Response</b><p>Within about one week: more evidence for internal audit to re-review, or a corrective plan with a target date and priority (P1 to P3).</p></div>
-      <div><b>SAMA</b><p>After the submission SAMA reviews. Its level and observation are answered the same way.</p></div>
+      <div><b>Internal audit</b><p>Before the submission, an independent check: Satisfactory, or Evidence not sufficient with the gap found. GRC fixes the evidence or level.</p></div>
+      <div><b>SAMA review</b><p>SAMA reviews the submission and writes its observation on each gap, its level if lower, and a deadline.</p></div>
+      <div><b>Response</b><p>By SAMA\'s deadline: supporting evidence, or if there is none, a corrective plan with a target date and priority (P1 to P3).</p></div>
     </div></div>
   <div class="panel"><div class="ph"><h2>Maturity levels (SAMA Table 1) · مستويات النضج</h2><p>Cumulative: a level counts only when every lower level is met</p></div>
     <div class="tw" style="max-height:none"><table><tbody>
@@ -177,7 +177,7 @@ function ra(){{const a=I.filter(x=>(fd==="all"||x.dom===fd)&&(fi==="all"||(fi===
  $("#at").innerHTML=a.map(x=>`<tr><td class="m">${{esc(x.no)}}${{tp(x)}}</td><td class="t">${{esc(x.text)}}</td><td class="m">${{x.req}}</td><td class="m">${{x.lvl}}</td><td class="w">${{x.why?esc(x.why):'<span class="st R">No justification</span>'}}</td><td class="w">${{evl(x.ev)}}</td><td>${{x.ia?`<span class="st ${{x.ia.startsWith("Satisfactory")?"G":"R"}}">${{esc(x.ia)}}</span>`:""}}${{x.ial!==""?` <span class="m">level ${{x.ial}}</span>`:""}}</td><td class="w">${{esc(x.gap)}}</td></tr>`).join("");}}
 function rg(){{const a=I.filter(x=>"AR".includes(cls(x.res))&&(fp==="all"||(fp==="none"?!x.pri:x.pri===fp)));
  $("#cg").textContent=a.length+" gaps";
- $("#gt").innerHTML=a.map(x=>`<tr><td class="m">${{esc(x.no)}}${{tp(x)}}</td><td class="t">${{esc(x.text)}}</td><td class="m">${{x.req}}</td><td class="m">${{x.after}}</td><td>${{tag(x.res)}}</td><td class="w">${{esc(x.gap)}}</td><td class="m">${{esc(x.due)}}</td><td class="w">${{esc(x.resp)}}</td><td class="w">${{esc(x.plan)}}</td><td>${{x.pri?`<span class="st ${{x.pri==="P1"?"R":x.pri==="P2"?"A":"X"}}">${{x.pri}}</span>`:""}}</td><td class="w">${{esc(x.st)}}</td><td class="w">${{x.obs?esc(x.obs)+(x.sama!==""?" (level "+x.sama+")":""):""}}</td></tr>`).join("");}}
+ $("#gt").innerHTML=a.map(x=>`<tr><td class="m">${{esc(x.no)}}${{tp(x)}}</td><td class="t">${{esc(x.text)}}</td><td class="m">${{x.req}}</td><td class="m">${{x.after}}</td><td>${{tag(x.res)}}</td><td class="w">${{esc(x.obs)}}${{x.sama!==""?" (SAMA level "+x.sama+")":""}}</td><td class="m">${{esc(x.due)}}</td><td class="w">${{esc(x.resp)}}</td><td class="w">${{esc(x.plan)}}</td><td>${{x.pri?`<span class="st ${{x.pri==="P1"?"R":x.pri==="P2"?"A":"X"}}">${{x.pri}}</span>`:""}}</td><td class="w">${{esc(x.st)}}</td></tr>`).join("");}}
 chips($("#fd"),[["all","All domains"],...D.doms.map(d=>[d,d])],()=>fd,v=>{{fd=v;al=LIM}},()=>ra());
 chips($("#fi"),[["all","All"],["ok","Satisfactory"],["no","Evidence not sufficient"]],()=>fi,v=>{{fi=v;al=LIM}},()=>ra());
 chips($("#fp"),[["all","All"],["P1","P1"],["P2","P2"],["P3","P3"],["none","No plan yet"]],()=>fp,v=>{{fp=v;gl=LIM}},()=>rg());
@@ -188,8 +188,8 @@ function acard(x){{return `<div class="card"><div class="top"><b>${{esc(x.no)}}<
  <p>${{esc(x.text)}}</p>${{x.why?F("Justification · التبرير",x.why):'<div class="f"><em>Justification · التبرير</em><span class="st R">No justification</span></div>'}}${{x.ev?`<div class="f"><em>Evidence · الأدلة</em>${{evl(x.ev)}}</div>`:""}}
  ${{x.ia?`<div class="f"><em>Internal audit · المراجعة الداخلية</em><span class="st ${{x.ia.startsWith("Satisfactory")?"G":"R"}}">${{esc(x.ia)}}</span></div>`:""}}${{F("Gap found · الفجوة",x.gap)}}</div>`}}
 function gcard(x){{return `<div class="card"><div class="top"><b>${{esc(x.no)}}</b>${{tag(x.res)}}</div>${{tp(x)}}<p>${{esc(x.text)}}</p>
- <div class="meta"><span>Required ${{x.req}}</span><span>After review ${{x.after}}</span>${{x.pri?`<span class="st ${{x.pri==="P1"?"R":x.pri==="P2"?"A":"X"}}">${{x.pri}}</span>`:""}}${{x.due?`<span>Deadline ${{esc(x.due)}}</span>`:""}}</div>
- ${{F("Gap found · الفجوة",x.gap)}}${{F("Response: evidence · الرد بالأدلة",x.resp)}}${{F("Corrective plan · الخطة التصحيحية",x.plan)}}${{F("Status · الحالة",x.st)}}${{x.obs?F("SAMA observation · ملاحظة ساما",x.obs+(x.sama!==""?" (level "+x.sama+")":"")):""}}</div>`}}
+ <div class="meta"><span>Required ${{x.req}}</span><span>Submitted ${{x.after}}</span>${{x.sama!==""?`<span>SAMA level ${{x.sama}}</span>`:""}}${{x.pri?`<span class="st ${{x.pri==="P1"?"R":x.pri==="P2"?"A":"X"}}">${{x.pri}}</span>`:""}}${{x.due?`<span>SAMA deadline ${{esc(x.due)}}</span>`:""}}</div>
+ ${{F("SAMA observation · ملاحظة ساما",x.obs)}}${{F("Response: evidence · الرد بالأدلة",x.resp)}}${{F("Corrective plan · الخطة التصحيحية",x.plan)}}${{F("Status · الحالة",x.st)}}</div>`}}
 function more(list,n,id,fn,inc){{const el=$(id);el.innerHTML=list.slice(0,n).map(fn).join("")+(list.length>n?`<button type="button" class="more">Show more (${{list.length-n}} left)</button>`:"");const b=el.querySelector(".more");if(b)b.onclick=inc}}
 const _ra=ra, _rg=rg;
 ra=function(){{_ra();const a=I.filter(x=>(fd==="all"||x.dom===fd)&&(fi==="all"||(fi==="no"?x.ia.startsWith("Evidence"):x.ia.startsWith("Satisfactory"))));more(a,al,"#acards",acard,()=>{{al+=LIM;ra()}})}};

@@ -81,17 +81,17 @@ sa_cols = [("Control No.", "رقم الضابط", 12), ("Requirement (official S
            ("Justification: why you deserve this level", "التبرير: ليش تستحقون هذا المستوى", 40), ("Evidence", "الأدلة", 34),
            ("Internal audit result", "نتيجة المراجعة الداخلية", 18), ("Internal audit level (if different)", "مستوى المراجعة الداخلية (إذا يختلف)", 14),
            ("Internal audit: gap found", "المراجعة الداخلية: الفجوة", 30)]
-g_cols = [("Control No.", "رقم الضابط", 12), ("Requirement", "المتطلب", 40), ("Required level", "المستوى المطلوب", 12),
-          ("Level after internal audit", "المستوى بعد المراجعة الداخلية", 14), ("Internal audit result", "نتيجة المراجعة الداخلية", 16),
-          ("Gap found", "الفجوة", 26), ("Result", "النتيجة", 16), ("Response deadline (about 1 week)", "مهلة الرد (أسبوع تقريباً)", 13),
-          ("Your response: more evidence", "ردكم: أدلة إضافية", 30), ("Corrective action plan and target date", "الخطة التصحيحية والتاريخ", 32),
-          ("Priority", "الأولوية", 10), ("Status", "الحالة", 24), ("SAMA level", "مستوى ساما", 11), ("SAMA observation", "ملاحظة ساما", 28)]
+g_cols = [("Control No.", "رقم الضابط", 12), ("Requirement", "المتطلب", 40), ("Required level", "المستوى المطلوب", 11),
+          ("Level submitted to SAMA", "المستوى المرسل لساما", 13), ("Result", "النتيجة", 17),
+          ("SAMA level", "مستوى ساما", 10), ("SAMA observation", "ملاحظة ساما", 34), ("SAMA response deadline", "مهلة ساما للرد", 13),
+          ("Your response: supporting evidence", "ردكم: الأدلة الداعمة", 32), ("Corrective action plan and target date", "الخطة التصحيحية والتاريخ", 34),
+          ("Priority", "الأولوية", 9), ("Status", "الحالة", 24)]
 banner(asw, len(sa_cols), "1. Self-Assessment · التقييم الذاتي",
-       "Management fills its level (0 to 5), the justification and the evidence. Level 3 needs a KPI, level 4 needs a KPI and a KRI. Internal audit then reviews each control: Satisfactory, or Evidence not sufficient with the gap found (and its level if different).",
-       "الإدارة تعبّي مستواها (من ٠ إلى ٥) والتبرير والأدلة. المستوى ٣ يحتاج KPI، والمستوى ٤ يحتاج KPI و KRI. بعدها المراجعة الداخلية تراجع كل ضابط: مرضي، أو الدليل غير كافٍ مع كتابة الفجوة (ومستواها إذا يختلف).")
-banner(gw, len(g_cols), "2. Gaps · الفجوات",
-       "Step 1, internal audit: for each gap the owner has about one week to respond, with more evidence (internal audit re-reviews) or a corrective action plan with a target date and priority (P1 high risk, closed first · P2 medium · P3 low). Step 2, SAMA: after the submission SAMA reviews; leave its level empty if it agrees, or enter it with the observation and respond the same way. A control without a justification or evidence counts as a gap.",
-       "الخطوة ١، المراجعة الداخلية: لكل فجوة عند المالك أسبوع تقريباً يرد فيه، يا بأدلة إضافية (والمراجعة الداخلية تراجعها مرة ثانية) يا بخطة تصحيحية بتاريخ وأولوية (P1 خطر عالي ويتقفل أول · P2 متوسط · P3 منخفض). الخطوة ٢، ساما: بعد التسليم ساما تراجع؛ اتركوا مستواها فاضي إذا موافقة، أو اكتبوه مع الملاحظة وردوا بنفس الطريقة. والضابط اللي ما له تبرير أو أدلة ينحسب فجوة.")
+       "Management fills its level (0 to 5), the justification and the evidence. Level 3 needs a KPI, level 4 needs a KPI and a KRI. Before the submission to SAMA, internal audit reviews each control independently: Satisfactory, or Evidence not sufficient with the gap found (and its level if different). GRC then fixes the evidence or the level here.",
+       "الإدارة تعبّي مستواها (من ٠ إلى ٥) والتبرير والأدلة. المستوى ٣ يحتاج KPI، والمستوى ٤ يحتاج KPI و KRI. وقبل التسليم لساما، المراجعة الداخلية تراجع كل ضابط بشكل مستقل: مرضي، أو الدليل غير كافٍ مع كتابة الفجوة (ومستواها إذا يختلف). وبعدها الحوكمة تصلح الدليل أو المستوى هنا.")
+banner(gw, len(g_cols), "2. Gaps: SAMA review · الفجوات: مراجعة ساما",
+       "Only gaps are shown (the filter on Result hides controls that meet the required level; use Data > Reapply after changes). SAMA reviews the submission, writes its observation, and its level if lower, and sets a deadline. By the deadline, respond with supporting evidence, or if you have none, a corrective action plan with a target date and priority (P1 high risk, closed first · P2 medium · P3 low).",
+       "يطلع هنا الفجوات بس (الفلتر على عمود النتيجة يخفي الضوابط اللي وصلت المطلوب، وبعد أي تعديل اضغطوا Data ثم Reapply). ساما تراجع التسليم، وتكتب ملاحظتها، ومستواها إذا أقل، وتحدد مهلة للرد. وقبل المهلة تردون بالأدلة الداعمة، وإذا ما عندكم أدلة تكتبون خطة تصحيحية بتاريخ وأولوية (P1 خطر عالي ويتقفل أول · P2 متوسط · P3 منخفض).")
 asw.merge_cells(start_row=4, start_column=1, end_row=4, end_column=len(sa_cols))
 c = asw.cell(4, 1, "SAMA maturity levels · مستويات ساما:   0 Non-existent · غير موجود   |   1 Ad-hoc · عشوائي   |   2 Repeatable but informal · متكرر غير رسمي   |   3 Structured and formalized · منظم وموثق (KPI)   |   4 Managed and measurable · مُدار وقابل للقياس (KRI)   |   5 Adaptive · متكيّف")
 c.font = fnt(10, True, "1F3A68"); c.fill = BAND; c.alignment = Alignment(vertical="center", wrap_text=True); asw.row_dimensions[4].height = 26
@@ -102,12 +102,14 @@ for ws, cl in ((asw, sa_cols), (gw, g_cols)):
         c = ws.cell(HR, i, f"{en}\n{ar}"); c.font = fnt(10, True, "FFFFFF"); c.fill = BLUE; c.alignment = MID; c.border = BOX
         ws.column_dimensions[openpyxl.utils.get_column_letter(i)].width = w
     ws.row_dimensions[HR].height = 48
-for k in (13, 14): gw.cell(HR, k).fill = fill("0B6E4F")   # SAMA stage
+for k in (6, 7, 8): gw.cell(HR, k).fill = fill("0B6E4F")   # SAMA stage
 for c_ in ("K", "L"): asw.column_dimensions[c_].hidden = True   # helpers: subdomain ID, domain
-gw.column_dimensions["O"].hidden = True                          # helper: final maturity level
+gw.column_dimensions["M"].hidden = True                          # helper: final maturity level
 random.seed(11)
 r = HR + 1
+band_has_gap, band_row = {}, {}
 for dom, sid, sname in subs:
+    band_row[sid] = r
     for ws, ncol in ((asw, len(sa_cols)), (gw, len(g_cols))):
         ws.merge_cells(start_row=r, start_column=1, end_row=r, end_column=ncol)
         c = ws.cell(r, 1, f"{sid}  {sname}  ·  {dom}  ·  {DOM_AR[dom]}"); c.font = fnt(10.5, True, "1F3A68")
@@ -121,12 +123,11 @@ for dom, sid, sname in subs:
         asw.cell(r, 11, sid); asw.cell(r, 12, dom)
         gw.cell(r, 1, f"={SA}!A{r}"); gw.cell(r, 2, f"={SA}!B{r}"); gw.cell(r, 3, f"={SA}!C{r}")
         gw.cell(r, 4, f'=IF({SA}!D{r}="","",IF({SA}!H{r}<>"",{SA}!H{r},{SA}!D{r}))')
-        gw.cell(r, 5, f'=IF({SA}!G{r}="","",{SA}!G{r})'); gw.cell(r, 6, f'=IF({SA}!I{r}="","",{SA}!I{r})')
-        LV = f'IF(M{r}<>"",M{r},D{r})'
-        NOK = f'AND(M{r}="",{SA}!H{r}="",LEFT({SA}!G{r},8)="Evidence")'
-        gw.cell(r, 7, f'=IF(D{r}="","",IF({SA}!E{r}="","✗  No justification",IF({SA}!F{r}="","✗  No evidence",IF({LV}<=C{r}-2,"✗  2+ levels below",IF({LV}=C{r}-1,"▲  1 level below",IF({NOK},"✗  Evidence not sufficient","✓  Meets required level"))))))')
-        gw.cell(r, 12, f'=IF(OR(G{r}="",LEFT(G{r},1)="✓",LEFT(G{r},1)="–"),"",IF(J{r}<>"","Corrective plan in place",IF(I{r}<>"",IF(M{r}<>"","Evidence submitted: SAMA to re-review","Evidence submitted: internal audit to re-review"),IF(AND(ISNUMBER(H{r}),H{r}<TODAY()),"No response by the deadline: corrective plan required","Respond: more evidence or a corrective plan"))))')
-        gw.cell(r, 15, f'=IF(OR(G{r}="",LEFT(G{r},1)="–"),"",IF(OR({SA}!E{r}="",{SA}!F{r}=""),0,IF({NOK},MIN({LV},C{r}-1),{LV})))')
+        LV = f'IF(F{r}<>"",F{r},D{r})'
+        NOK = f'AND(F{r}="",{SA}!H{r}="",LEFT({SA}!G{r},8)="Evidence")'
+        gw.cell(r, 5, f'=IF(D{r}="","",IF({SA}!E{r}="","✗  No justification",IF({SA}!F{r}="","✗  No evidence",IF({LV}<=C{r}-2,"✗  2+ levels below",IF({LV}=C{r}-1,"▲  1 level below",IF({NOK},"✗  Evidence not sufficient","✓  Meets required level"))))))')
+        gw.cell(r, 12, f'=IF(OR(E{r}="",LEFT(E{r},1)="✓"),"",IF(J{r}<>"","Corrective plan in place",IF(I{r}<>"","Evidence submitted: SAMA to re-review",IF(AND(ISNUMBER(H{r}),H{r}<TODAY()),"No response by SAMA\'s deadline: corrective plan required","Respond to SAMA: evidence or a corrective plan"))))')
+        gw.cell(r, 13, f'=IF(E{r}="","",IF(OR({SA}!E{r}="",{SA}!F{r}=""),0,IF({NOK},MIN({LV},C{r}-1),{LV})))')
         if SAMPLE:
             req = 4 if sid in BANK4 else 3
             lvl = (4 if random.random() < 0.5 else 3) if sid in BANK4 else (2 if random.random() < 0.06 else (4 if random.random() < 0.06 else 3))
@@ -172,16 +173,33 @@ for dom, sid, sname in subs:
                 asw.cell(r, 9, random.choice(notes))
             elif not blank:
                 asw.cell(r, 7, IAOK)
-            fin = ia if ia is not None else lvl
-            sama = False
-            if fin >= req and random.random() < 0.04:
-                fin = fin - 1; sama = True
-                gw.cell(r, 13, fin)
-                gw.cell(r, 14, random.choice([f"{docs[0]}: the approval is not shown in committee minutes.",
-                                              f"{docs[-1]}: the latest records are older than 12 months."]))
-            if fin < req or why is None:
-                gw.cell(r, 8, random.choice([datetime.datetime(2026, 12, 20), datetime.datetime(2027, 1, 3)]))
-                if ia is not None and random.random() < 0.4:
+            h_set = ia is not None and asw.cell(r, 8).value is not None
+            sub_lvl = ia if h_set else lvl
+            note = asw.cell(r, 9).value
+            nok = ia is not None and not h_set
+            fin = sub_lvl
+            if not blank and not nok and fin >= req and random.random() < 0.06:
+                fin = fin - 1
+                gw.cell(r, 6, fin)
+                obs = random.choice([f"{docs[0]}: the approval is not shown in committee minutes, so level {sub_lvl} is not supported.",
+                                     f"{docs[-1]}: the latest records are older than 12 months, so level {sub_lvl} is not supported."])
+            elif blank:
+                obs = "No justification or evidence was submitted for this control."
+            elif nok:
+                obs = f"Evidence is not sufficient: {note}"
+            elif ia is not None:
+                obs = f"The evidence supports level {sub_lvl} only. {note}"
+            elif fin < req:
+                obs = (f'Level 3 only for "{topic}": no KRI with an approved threshold and no effectiveness review were provided. Level 4 needs both.'
+                       if req == 4 and fin == 3 else
+                       f'Level {fin} only for "{topic}": {docs[0][0].lower() + docs[0][1:] if docs[0][:2].islower() else docs[0]} is not formally approved yet. Level {req} needs it approved, applied and monitored.')
+            else:
+                obs = None
+            gap = blank or nok or fin < req
+            if gap:
+                gw.cell(r, 7, obs)
+                gw.cell(r, 8, random.choice([datetime.datetime(2026, 12, 20), datetime.datetime(2027, 1, 15), datetime.datetime(2027, 1, 31)]))
+                if (ia is not None or nok) and random.random() < 0.4:
                     gw.cell(r, 9, f"Signed {docs[0]} and the Q1 and Q2 2026 KPI reports attached.\nFolder: \\\\GRC\\SAMA\\Response\\{cno.replace(' ', '')}")
                 elif random.random() < 0.75:
                     gw.cell(r, 10, random.choice([f"Get {docs[0]} signed and approved by the committee · Owner: {owner} · 2027-02-28",
@@ -189,6 +207,9 @@ for dom, sid, sname in subs:
                                                   f'Define a KRI with an approved threshold for "{topic}" · Owner: {owner} · 2027-04-30',
                                                   f"Extend {docs[-1][0].lower() + docs[-1][1:]} to all systems in scope · Owner: {owner} · 2027-05-31"]))
                     gw.cell(r, 11, "P1" if (sid in BANK4 and random.random() < 0.4) or fin <= req - 2 else random.choice(["P2", "P2", "P3"]))
+                band_has_gap[sid] = True
+            else:
+                gw.row_dimensions[r].hidden = True
         for k in range(1, len(sa_cols) + 1):
             c = asw.cell(r, k); c.border = BOX; c.font = fnt(9.5, k == 1)
             c.alignment = MID if k in (1, 3, 4, 7, 8) else WRAP
@@ -196,21 +217,27 @@ for dom, sid, sname in subs:
             elif k in (7, 8, 9): c.fill = fill("DDEBF7")
             elif k == 3: c.fill = CALC
         for k in range(1, len(g_cols) + 1):
-            c = gw.cell(r, k); c.border = BOX; c.font = fnt(9.5, k == 1, "1A1A1A" if k > 6 else "444444")
-            c.alignment = MID if k in (1, 3, 4, 5, 7, 8, 11, 13) else WRAP
-            if k in (8, 9, 10, 11): c.fill = INPUT
-            elif k in (13, 14): c.fill = fill("E2F0D9")
-            elif k in (3, 4, 5, 6, 7, 12): c.fill = CALC
+            c = gw.cell(r, k); c.border = BOX; c.font = fnt(9.5, k == 1, "1A1A1A" if k > 4 else "444444")
+            c.alignment = MID if k in (1, 3, 4, 5, 6, 8, 11) else WRAP
+            if k in (6, 7, 8): c.fill = fill("E2F0D9")
+            elif k in (9, 10, 11): c.fill = INPUT
+            elif k in (3, 4, 5, 12): c.fill = CALC
         gw.cell(r, 8).number_format = "dd-mmm-yyyy"
-        gw.row_dimensions[r].height = max(30, 14 * (text.count("\n") + 1 + len(text) // 60))
+        _lines = max(text.count("\n") + 1 + len(text) // 55, *[len(str(gw.cell(r, k).value or "")) // 40 + 1 + str(gw.cell(r, k).value or "").count("\n") for k in (7, 9, 10)])
+        gw.row_dimensions[r].height = max(30, 13.5 * _lines)
         r += 1
 LAST = r - 1
 N = LAST
+if SAMPLE:
+    for sid_, br in band_row.items():
+        if not band_has_gap.get(sid_): gw.row_dimensions[br].hidden = True
 LVL_PROMPT = '0 Non-existent · غير موجود\n1 Ad-hoc · عشوائي\n2 Repeatable but informal · متكرر غير رسمي\n3 Structured and formalized · منظم وموثق (KPI)\n4 Managed and measurable · مُدار وقابل للقياس (KRI)\n5 Adaptive · متكيّف'
-for ws, lastcol in ((asw, "I"), (gw, "N")):
+for ws, lastcol in ((asw, "I"), (gw, "L")):
     ws.freeze_panes = f"C{HR + 1}"
     ws.auto_filter.ref = f"A{HR}:{lastcol}{LAST}"
-for ws, colL in ((asw, "D"), (asw, "H"), (gw, "M")):
+from openpyxl.worksheet.filters import FilterColumn, CustomFilter, CustomFilters
+gw.auto_filter.filterColumn.append(FilterColumn(colId=4, customFilters=CustomFilters(customFilter=[CustomFilter(operator="notEqual", val="✓  Meets required level")])))
+for ws, colL in ((asw, "D"), (asw, "H"), (gw, "F")):
     d = DataValidation(type="whole", operator="between", formula1="0", formula2="5", allow_blank=True,
                        error="Enter a level from 0 to 5", errorTitle="Level"); d.add(f"{colL}{HR+1}:{colL}{LAST}"); ws.add_data_validation(d)
 d = DataValidation(type="list", formula1=f'"{IAOK},{IANO}"', allow_blank=True); d.add(f"G{HR+1}:G{LAST}"); asw.add_data_validation(d)
@@ -220,13 +247,10 @@ acf = asw.conditional_formatting
 acf.add(f"G{HR+1}:G{LAST}", FormulaRule(formula=[f'LEFT(G{HR+1},8)="Evidence"'], fill=RED))
 acf.add(f"G{HR+1}:G{LAST}", FormulaRule(formula=[f'LEFT(G{HR+1},12)="Satisfactory"'], fill=GREEN))
 cf = gw.conditional_formatting
-cf.add(f"E{HR+1}:E{LAST}", FormulaRule(formula=[f'LEFT(E{HR+1},8)="Evidence"'], fill=RED))
-cf.add(f"E{HR+1}:E{LAST}", FormulaRule(formula=[f'LEFT(E{HR+1},12)="Satisfactory"'], fill=GREEN))
-rg = f"G{HR+1}:G{LAST}"
-cf.add(rg, FormulaRule(formula=[f'LEFT(G{HR+1},1)="✓"'], fill=GREEN))
-cf.add(rg, FormulaRule(formula=[f'LEFT(G{HR+1},1)="▲"'], fill=AMBER))
-cf.add(rg, FormulaRule(formula=[f'LEFT(G{HR+1},1)="✗"'], fill=RED))
-cf.add(rg, FormulaRule(formula=[f'LEFT(G{HR+1},1)="–"'], fill=fill("E5E8EB")))
+rg = f"E{HR+1}:E{LAST}"
+cf.add(rg, FormulaRule(formula=[f'LEFT(E{HR+1},1)="✓"'], fill=GREEN))
+cf.add(rg, FormulaRule(formula=[f'LEFT(E{HR+1},1)="▲"'], fill=AMBER))
+cf.add(rg, FormulaRule(formula=[f'LEFT(E{HR+1},1)="✗"'], fill=RED))
 cf.add(f"K{HR+1}:K{LAST}", CellIsRule(operator="equal", formula=['"P1"'], fill=RED))
 st = f"L{HR+1}:L{LAST}"
 cf.add(st, FormulaRule(formula=[f'LEFT(L{HR+1},2)="No"'], fill=RED))
@@ -241,7 +265,7 @@ from openpyxl.chart import DoughnutChart
 from openpyxl.chart.series import DataPoint
 SAR = lambda colL: f"{SA}!${colL}${HR+1}:${colL}${LAST}"
 GAR = lambda colL: f"'2. Gaps'!${colL}${HR+1}:${colL}${LAST}"
-RES, FIN = GAR("G"), GAR("O")
+RES, FIN = GAR("E"), GAR("M")
 G_, A_, R_, N_ = "0AAC23", "FBB315", "DC3C3D", "9AA5B1"
 NAVYH = "1F3A68"
 banner(sm, 8, "3. Summary · الملخص",
