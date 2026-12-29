@@ -8,6 +8,7 @@ import os
 import openpyxl
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from evidence import EV  # sample evidence per subdomain (fictional)
+from controls_sample import C as CS  # sample content per control (fictional)
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.formatting.rule import CellIsRule, FormulaRule
@@ -116,14 +117,14 @@ for dom, sid, sname in subs:
     r += 1
     for idx, (s_id, cno, text) in enumerate([x for x in items if x[0] == sid]):
         asw.cell(r, 1, cno); asw.cell(r, 2, text)
-        asw.cell(r, 3, f'=IF(AND({SM}!$C$5="Bank",OR(K{r}="3.3.14",K{r}="3.3.15",K{r}="3.3.16",K{r}="3.3.17")),4,3)')
+        asw.cell(r, 3, f'=IF(OR(K{r}="3.3.14",K{r}="3.3.15",K{r}="3.3.16",K{r}="3.3.17"),4,3)')
         asw.cell(r, 11, sid); asw.cell(r, 12, dom)
         gw.cell(r, 1, f"={SA}!A{r}"); gw.cell(r, 2, f"={SA}!B{r}"); gw.cell(r, 3, f"={SA}!C{r}")
         gw.cell(r, 4, f'=IF({SA}!D{r}="","",IF({SA}!H{r}<>"",{SA}!H{r},{SA}!D{r}))')
         gw.cell(r, 5, f'=IF({SA}!G{r}="","",{SA}!G{r})'); gw.cell(r, 6, f'=IF({SA}!I{r}="","",{SA}!I{r})')
         LV = f'IF(M{r}<>"",M{r},D{r})'
         NOK = f'AND(M{r}="",{SA}!H{r}="",LEFT({SA}!G{r},8)="Evidence")'
-        gw.cell(r, 7, f'=IF(AND({SM}!$C$5="Other",OR({SA}!K{r}="3.2.3",{SA}!K{r}="3.3.12",{SA}!K{r}="3.3.13")),"–  Not applicable",IF(D{r}="","",IF({SA}!E{r}="","✗  No justification",IF({SA}!F{r}="","✗  No evidence",IF({LV}<=C{r}-2,"✗  2+ levels below",IF({LV}=C{r}-1,"▲  1 level below",IF({NOK},"✗  Evidence not sufficient","✓  Meets required level")))))))')
+        gw.cell(r, 7, f'=IF(D{r}="","",IF({SA}!E{r}="","✗  No justification",IF({SA}!F{r}="","✗  No evidence",IF({LV}<=C{r}-2,"✗  2+ levels below",IF({LV}=C{r}-1,"▲  1 level below",IF({NOK},"✗  Evidence not sufficient","✓  Meets required level"))))))')
         gw.cell(r, 12, f'=IF(OR(G{r}="",LEFT(G{r},1)="✓",LEFT(G{r},1)="–"),"",IF(J{r}<>"","Corrective plan in place",IF(I{r}<>"",IF(M{r}<>"","Evidence submitted: SAMA to re-review","Evidence submitted: internal audit to re-review"),IF(AND(ISNUMBER(H{r}),H{r}<TODAY()),"No response by the deadline: corrective plan required","Respond: more evidence or a corrective plan"))))')
         gw.cell(r, 15, f'=IF(OR(G{r}="",LEFT(G{r},1)="–"),"",IF(OR({SA}!E{r}="",{SA}!F{r}=""),0,IF({NOK},MIN({LV},C{r}-1),{LV})))')
         if SAMPLE:
@@ -133,12 +134,22 @@ for dom, sid, sname in subs:
             doc, impls, kpi, kri = EV[sid]
             impl = impls[sum(map(ord, cno)) % 2]
             short = doc.split(" (")[0]
-            why = {2: f"Level 2: the work is done the same way each time and {impl[0].lower() + impl[1:]} exist, but the {short} is still a draft and not approved, so it cannot be level 3.",
-                   3: f"Level 3: the {short} is approved, and {impl[0].lower() + impl[1:]} show it is applied. The KPI ({kpi}) is reported to the cyber security committee every quarter.",
-                   4: f"Level 4: everything in level 3, plus the KRI ({kri}) is tracked against its threshold with a quarterly trend report, and the 2026 effectiveness review was completed."}[lvl]
-            ev = {2: f"Draft {short}, not approved yet\n{impl}",
-                  3: f"{doc}\n{impl}\nQuarterly KPI report, Q3 2026: {kpi}",
-                  4: f"{doc}\n{impl}\nQuarterly KPI report, Q3 2026: {kpi}\nKRI dashboard with trend, Q1 to Q3 2026: {kri}\nEffectiveness review report 2026"}[lvl]
+            if cno in CS:
+                _, _, proof, docs = CS[cno]
+                P = proof[0].upper() + proof[1:]
+                why = {2: f"Level 2: {P}, but it is not yet written in an approved document, so it cannot be level 3.",
+                       3: f"Level 3: {P}. This is formally approved, applied in practice, and reported to the committee every quarter.",
+                       4: f"Level 4: {P}. Beyond level 3, it is measured with a KRI against a set threshold, and the 2026 effectiveness review confirmed it works."}[lvl]
+                ev = {2: "\n".join([f"Draft {short}, not approved yet", docs[-1]]),
+                      3: "\n".join(docs + [f"Quarterly KPI report, Q3 2026: {kpi}"]),
+                      4: "\n".join(docs + [f"Quarterly KPI report, Q3 2026: {kpi}", f"KRI dashboard with trend, Q1 to Q3 2026: {kri}", "Effectiveness review report 2026"])}[lvl]
+            else:
+                why = {2: f"Level 2: the work is done the same way each time and {impl[0].lower() + impl[1:]} exist, but the {short} is still a draft and not approved, so it cannot be level 3.",
+                       3: f"Level 3: the {short} is approved, and {impl[0].lower() + impl[1:]} show it is applied. The KPI ({kpi}) is reported to the cyber security committee every quarter.",
+                       4: f"Level 4: everything in level 3, plus the KRI ({kri}) is tracked against its threshold with a quarterly trend report, and the 2026 effectiveness review was completed."}[lvl]
+                ev = {2: f"Draft {short}, not approved yet\n{impl}",
+                      3: f"{doc}\n{impl}\nQuarterly KPI report, Q3 2026: {kpi}",
+                      4: f"{doc}\n{impl}\nQuarterly KPI report, Q3 2026: {kpi}\nKRI dashboard with trend, Q1 to Q3 2026: {kri}\nEffectiveness review report 2026"}[lvl]
             random.random()  # keeps the sample sequence stable
             blank = (sid, idx) in (("3.3.10", 2), ("3.4.3", 4))   # two controls not filled in yet
             if blank:
@@ -231,11 +242,9 @@ banner(sm, 8, "3. Summary · الملخص",
        "المجال الفرعي يتحقق بس إذا كل ضوابطه وصلت المستوى المطلوب (نموذج ساما تراكمي).")
 for col, w in zip("ABCDEFGH", [10, 46, 12, 13, 12, 14, 12, 26]):
     sm.column_dimensions[col].width = w
-sm.cell(5, 1, "Organization type · نوع الجهة").font = fnt(10, True); sm.merge_cells("A5:B5")
-c = sm.cell(5, 3, "Bank" if SAMPLE else "Other"); c.fill = INPUT; c.font = fnt(11, True); c.alignment = MID; c.border = BOX
-sm.merge_cells("C5:D5")
-d = DataValidation(type="list", formula1='"Bank,Other"', allow_blank=False); d.add("C5"); sm.add_data_validation(d)
-sm.merge_cells("E5:H5"); sm.cell(5, 5, "Bank: 3.3.14–3.3.17 need level 4 · Other: 3.2.3, 3.3.12, 3.3.13 do not apply").font = fnt(9, False, "666666")
+sm.merge_cells("A5:H5")
+c = sm.cell(5, 1, "Required level: 3 for all controls, and 4 for 3.3.14 to 3.3.17 (Event, Incident, Threat and Vulnerability Management) · المستوى المطلوب ٣ لكل الضوابط، و٤ في 3.3.14 إلى 3.3.17")
+c.font = fnt(10, True, NAVYH); c.fill = BAND; c.alignment = Alignment(vertical="center", wrap_text=True, indent=1); sm.row_dimensions[5].height = 30
 
 # detail table first (cards and donut read from it)
 H0 = 30
@@ -253,8 +262,8 @@ for dname in DOMS:
         sm.cell(rr, 4, f'=COUNTIFS({SAR("K")},A{rr},{RES},"✓*")')
         sm.cell(rr, 5, f'=COUNTIFS({SAR("K")},A{rr},{RES},"▲*")+COUNTIFS({SAR("K")},A{rr},{RES},"✗*")')
         sm.cell(rr, 6, f'=IF(COUNTIFS({SAR("K")},A{rr},{FIN},">=0")=0,"-",_xlfn.MINIFS({FIN},{SAR("K")},A{rr}))')
-        sm.cell(rr, 7, f'=IF(AND($C$5="Bank",OR(A{rr}="3.3.14",A{rr}="3.3.15",A{rr}="3.3.16",A{rr}="3.3.17")),4,3)')
-        sm.cell(rr, 8, f'=IF(COUNTIFS({SAR("K")},A{rr},{RES},"–*")>0,"–  Not applicable",IF(F{rr}="-","Not assessed",IF(F{rr}>=G{rr},"✓  Meets required level",IF(F{rr}=G{rr}-1,"▲  1 level below","✗  2+ levels below"))))')
+        sm.cell(rr, 7, f'=IF(OR(A{rr}="3.3.14",A{rr}="3.3.15",A{rr}="3.3.16",A{rr}="3.3.17"),4,3)')
+        sm.cell(rr, 8, f'=IF(F{rr}="-","Not assessed",IF(F{rr}>=G{rr},"✓  Meets required level",IF(F{rr}=G{rr}-1,"▲  1 level below","✗  2+ levels below")))')
         for k in range(1, 9):
             c = sm.cell(rr, k); c.border = BOX; c.font = fnt(10.5, k in (1, 6, 8)); c.alignment = MID if k != 2 else Alignment(vertical="center")
         sm.row_dimensions[rr].height = 22
@@ -287,20 +296,20 @@ sm.row_dimensions[7].height = 24; sm.row_dimensions[8].height = 46
 # donut: subdomain status
 sm.merge_cells("A10:H10")
 c = sm.cell(10, 1, "Subdomains by status · المجالات الفرعية حسب الحالة"); c.font = fnt(12, True, NAVYH)
-leg = [("✓  Meets required level", "وصل المطلوب", "✓", G_), ("▲  1 level below", "أقل بمستوى", "▲", A_), ("✗  2+ levels below", "أقل بمستويين أو أكثر", "✗", R_), ("–  Not applicable", "لا ينطبق", "–", N_)]
+leg = [("✓  Meets required level", "وصل المطلوب", "✓", G_), ("▲  1 level below", "أقل بمستوى", "▲", A_), ("✗  2+ levels below", "أقل بمستويين أو أكثر", "✗", R_)]
 for i, (en, ar, key, colr) in enumerate(leg):
     rr_ = 13 + i * 2
     a = sm.cell(rr_, 5, f"{en} · {ar}"); a.font = fnt(10, True, "FFFFFF" if key != "▲" else "1A1A1A"); a.fill = fill(colr); a.alignment = Alignment(vertical="center", indent=1)
     sm.merge_cells(start_row=rr_, start_column=5, end_row=rr_, end_column=7)
     b = sm.cell(rr_, 8, f'=COUNTIF({ST},"{key}*")'); b.font = fnt(16, True, NAVYH); b.alignment = MID; b.border = BOX
     sm.row_dimensions[rr_].height = 26
-sm.cell(22, 5, f'=COUNTIF({ST},"✓*")&" of 32 subdomains at the required level · من ٣٢ مجال فرعي وصلت المطلوب"').font = fnt(10, True, NAVYH)
-sm.merge_cells("E22:H22")
+sm.cell(20, 5, f'=COUNTIF({ST},"✓*")&" of 32 subdomains at the required level · من ٣٢ مجال فرعي وصلت المطلوب"').font = fnt(10, True, NAVYH)
+sm.merge_cells("E20:H20")
 dn = DoughnutChart(); dn.holeSize = 55
-dn.add_data(Reference(sm, min_col=8, min_row=13, max_row=19), titles_from_data=False)
-dn.set_categories(Reference(sm, min_col=5, min_row=13, max_row=19))
+dn.add_data(Reference(sm, min_col=8, min_row=13, max_row=17), titles_from_data=False)
+dn.set_categories(Reference(sm, min_col=5, min_row=13, max_row=17))
 ser = dn.series[0]
-for i, colr in enumerate([G_, None, A_, None, R_, None, N_]):
+for i, colr in enumerate([G_, None, A_, None, R_]):
     if colr:
         pt = DataPoint(idx=i); pt.graphicalProperties = GraphicalProperties(solidFill=colr); pt.graphicalProperties.line.solidFill = "FFFFFF"; ser.dPt.append(pt)
 ser.dLbls = DataLabelList(); ser.dLbls.showVal = True
