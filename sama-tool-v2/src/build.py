@@ -4,7 +4,10 @@ Usage:  python build.py            builds both files next to this folder
         python build.py OUT MODE   MODE is sample or blank
 The official SAMA text is read from sheet 2 of the v1 tool (../../sama-tool)."""
 import sys, re, random, datetime
+import os
 import openpyxl
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from evidence import EV  # sample evidence per subdomain (fictional)
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.formatting.rule import CellIsRule, FormulaRule
@@ -127,11 +130,15 @@ for dom, sid, sname in subs:
             req = 4 if sid in BANK4 else 3
             lvl = (4 if random.random() < 0.5 else 3) if sid in BANK4 else (2 if random.random() < 0.06 else (4 if random.random() < 0.06 else 3))
             asw.cell(r, 4, lvl)
-            why = {2: "Level 2: the practice is followed consistently, but the procedure is not approved yet.",
-                   3: "Level 3: policy approved by the board, standard and procedure approved, implementation demonstrable, compliance monitored, KPI reported quarterly.",
-                   4: "Level 4: everything in level 3, plus an annual effectiveness review and KRIs with thresholds and quarterly trend reporting."}[lvl]
-            ev = {2: "Working practice records.", 3: "Approved policy and procedure, implementation records, quarterly KPI report.",
-                  4: "Approved policy and procedure, effectiveness review report, KRI dashboard with trend report."}[lvl]
+            doc, impls, kpi, kri = EV[sid]
+            impl = impls[sum(map(ord, cno)) % 2]
+            short = doc.split(" (")[0]
+            why = {2: f"Level 2: the work is done the same way each time and {impl[0].lower() + impl[1:]} exist, but the {short} is still a draft and not approved, so it cannot be level 3.",
+                   3: f"Level 3: the {short} is approved, and {impl[0].lower() + impl[1:]} show it is applied. The KPI ({kpi}) is reported to the cyber security committee every quarter.",
+                   4: f"Level 4: everything in level 3, plus the KRI ({kri}) is tracked against its threshold with a quarterly trend report, and the 2026 effectiveness review was completed."}[lvl]
+            ev = {2: f"Draft {short}, not approved yet\n{impl}",
+                  3: f"{doc}\n{impl}\nQuarterly KPI report, Q3 2026: {kpi}",
+                  4: f"{doc}\n{impl}\nQuarterly KPI report, Q3 2026: {kpi}\nKRI dashboard with trend, Q1 to Q3 2026: {kri}\nEffectiveness review report 2026"}[lvl]
             if random.random() < 0.03: why = None
             asw.cell(r, 5, why); asw.cell(r, 6, f"{ev}\nFolder: \\\\GRC\\SAMA\\{sid}\\{cno.replace(' ', '')}")
             ia = None

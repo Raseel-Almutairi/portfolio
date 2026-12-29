@@ -45,6 +45,7 @@ extra = """
 td.t{min-width:260px;white-space:pre-line} td.w{min-width:200px;white-space:pre-line}
 .dl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px} .dl a{border:1px solid var(--line);border-radius:999px;padding:4px 12px;text-decoration:none;font-size:13px}
 .cnt{color:var(--muted);font-size:12.5px;margin:0 0 8px}
+.evi{margin:0 0 6px;padding-left:8px;border-left:2px solid var(--line)} .evi.fo{border:0;padding:0;color:var(--muted);font-family:var(--mono);font-size:12px}
 h1 .ar{display:block;font-size:.8em;margin-top:4px;text-align:left}
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:0}
 .tabs a{display:flex;flex-direction:column;align-items:center;text-align:center;white-space:normal;padding:10px 6px;line-height:1.3}
@@ -150,6 +151,7 @@ const D={data};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}})[c]);
 const cls=r=>{{r=String(r);return r.startsWith("✓")?"G":r.startsWith("▲")?"A":r.startsWith("✗")?"R":"X"}};
+const evl=t=>String(t||"").split("\\n").map(l=>`<div class="evi${{l.startsWith("Folder")?" fo":""}}">${{esc(l)}}</div>`).join("");
 const tag=r=>r?`<span class="st ${{cls(r)}}">${{esc(r)}}</span>`:"";
 const I=D.items, S=D.subs;
 const res=I.filter(x=>x.res), met=res.filter(x=>cls(x.res)==="G").length, gaps=res.filter(x=>"AR".includes(cls(x.res))).length;
@@ -167,7 +169,7 @@ function chips(el,items,get,set,cb){{el.innerHTML=items.map(([v,t])=>`<button cl
 let fd="all", fi="all", fp="all";
 function ra(){{const a=I.filter(x=>(fd==="all"||x.dom===fd)&&(fi==="all"||(fi==="no"?x.ia.startsWith("Evidence"):x.ia.startsWith("Satisfactory"))));
  $("#ca").textContent=a.length+" of "+I.length+" controls";
- $("#at").innerHTML=a.map(x=>`<tr><td class="m">${{esc(x.no)}}</td><td class="t">${{esc(x.text)}}</td><td class="m">${{x.req}}</td><td class="m">${{x.lvl}}</td><td class="w">${{x.why?esc(x.why):'<span class="st R">No justification</span>'}}</td><td class="w">${{esc(x.ev)}}</td><td>${{x.ia?`<span class="st ${{x.ia.startsWith("Satisfactory")?"G":"R"}}">${{esc(x.ia)}}</span>`:""}}${{x.ial!==""?` <span class="m">level ${{x.ial}}</span>`:""}}</td><td class="w">${{esc(x.gap)}}</td></tr>`).join("");}}
+ $("#at").innerHTML=a.map(x=>`<tr><td class="m">${{esc(x.no)}}</td><td class="t">${{esc(x.text)}}</td><td class="m">${{x.req}}</td><td class="m">${{x.lvl}}</td><td class="w">${{x.why?esc(x.why):'<span class="st R">No justification</span>'}}</td><td class="w">${{evl(x.ev)}}</td><td>${{x.ia?`<span class="st ${{x.ia.startsWith("Satisfactory")?"G":"R"}}">${{esc(x.ia)}}</span>`:""}}${{x.ial!==""?` <span class="m">level ${{x.ial}}</span>`:""}}</td><td class="w">${{esc(x.gap)}}</td></tr>`).join("");}}
 function rg(){{const a=I.filter(x=>"AR".includes(cls(x.res))&&(fp==="all"||(fp==="none"?!x.pri:x.pri===fp)));
  $("#cg").textContent=a.length+" gaps";
  $("#gt").innerHTML=a.map(x=>`<tr><td class="m">${{esc(x.no)}}</td><td class="m">${{x.req}}</td><td class="m">${{x.after}}</td><td>${{tag(x.res)}}</td><td class="w">${{esc(x.gap)}}</td><td class="m">${{esc(x.due)}}</td><td class="w">${{esc(x.resp)}}</td><td class="w">${{esc(x.plan)}}</td><td>${{x.pri?`<span class="st ${{x.pri==="P1"?"R":x.pri==="P2"?"A":"X"}}">${{x.pri}}</span>`:""}}</td><td class="w">${{esc(x.st)}}</td><td class="w">${{x.obs?esc(x.obs)+(x.sama!==""?" (level "+x.sama+")":""):""}}</td></tr>`).join("");}}
@@ -178,7 +180,7 @@ const F=(k,v)=>v===""||v==null?"":`<div class="f"><em>${{k}}</em>${{esc(v)}}</di
 const LIM=30; let al=LIM, gl=LIM;
 function acard(x){{return `<div class="card"><div class="top"><b>${{esc(x.no)}}</b>${{tag(x.res)}}</div>
  <div class="meta"><span>Required ${{x.req}}</span><span>Level ${{x.lvl}}</span>${{x.ial!==""?`<span>Audit level ${{x.ial}}</span>`:""}}</div>
- <p>${{esc(x.text)}}</p>${{x.why?F("Justification · التبرير",x.why):'<div class="f"><em>Justification · التبرير</em><span class="st R">No justification</span></div>'}}${{F("Evidence · الأدلة",x.ev)}}
+ <p>${{esc(x.text)}}</p>${{x.why?F("Justification · التبرير",x.why):'<div class="f"><em>Justification · التبرير</em><span class="st R">No justification</span></div>'}}${{x.ev?`<div class="f"><em>Evidence · الأدلة</em>${{evl(x.ev)}}</div>`:""}}
  ${{x.ia?`<div class="f"><em>Internal audit · المراجعة الداخلية</em><span class="st ${{x.ia.startsWith("Satisfactory")?"G":"R"}}">${{esc(x.ia)}}</span></div>`:""}}${{F("Gap found · الفجوة",x.gap)}}</div>`}}
 function gcard(x){{return `<div class="card"><div class="top"><b>${{esc(x.no)}}</b>${{tag(x.res)}}</div>
  <div class="meta"><span>Required ${{x.req}}</span><span>After review ${{x.after}}</span>${{x.pri?`<span class="st ${{x.pri==="P1"?"R":x.pri==="P2"?"A":"X"}}">${{x.pri}}</span>`:""}}${{x.due?`<span>Deadline ${{esc(x.due)}}</span>`:""}}</div>
