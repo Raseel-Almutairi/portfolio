@@ -1,8 +1,11 @@
 """Builds ../index.html (a read-only web view of the sample file). Run after build.py."""
 import json, os, datetime
+import sys
 from openpyxl import load_workbook
 HERE = os.path.dirname(os.path.abspath(__file__))
 X = os.path.join(HERE, "..", "SAMA_CSF_Self_Assessment_Sample.xlsx")
+sys.path.insert(0, HERE)
+from controls_sample import C as CS
 wb = load_workbook(X, data_only=True)
 sa, gp, sm = wb["1. Self-Assessment"], wb["2. Gaps"], wb["3. Summary"]
 
@@ -19,6 +22,7 @@ for r in range(6, sa.max_row + 1):
         ial=v(sa.cell(r, 8)), gap=v(sa.cell(r, 9)), sid=v(sa.cell(r, 11)), dom=v(sa.cell(r, 12)),
         after=v(gp.cell(r, 4)), res=v(gp.cell(r, 7)), due=v(gp.cell(r, 8)), resp=v(gp.cell(r, 9)), plan=v(gp.cell(r, 10)),
         pri=v(gp.cell(r, 11)), st=v(gp.cell(r, 12)), sama=v(gp.cell(r, 13)), obs=v(gp.cell(r, 14))))
+    t = CS.get(items[-1]["no"]); items[-1]["ten"], items[-1]["tar"] = (t[0], t[1]) if t else ("", "")
 assert len(items) == 329, len(items)
 subs = []
 for r in range(31, 31 + 32):
@@ -45,6 +49,7 @@ extra = """
 td.t{min-width:260px;white-space:pre-line} td.w{min-width:200px;white-space:pre-line}
 .dl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px} .dl a{border:1px solid var(--line);border-radius:999px;padding:4px 12px;text-decoration:none;font-size:13px}
 .cnt{color:var(--muted);font-size:12.5px;margin:0 0 8px}
+.tp{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-weight:600;font-size:12.5px;color:var(--accent);margin-top:4px;white-space:normal;min-width:140px;line-height:1.4}
 .evi{margin:0 0 6px;padding-left:8px;border-left:2px solid var(--line)} .evi.fo{border:0;padding:0;color:var(--muted);font-family:var(--mono);font-size:12px}
 h1 .ar{display:block;font-size:.8em;margin-top:4px;text-align:left}
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:0}
@@ -117,7 +122,7 @@ html = f"""<!DOCTYPE html>
   <div class="panel"><div class="ph"><h2>Gaps and responses · الفجوات والردود</h2><p>Respond within about one week: more evidence, or a corrective plan with a date and priority</p></div>
     <div class="filters" id="fp" role="group" aria-label="Filter by priority"></div>
     <p class="cnt" id="cg" aria-live="polite"></p>
-    <div class="cards" id="gcards"></div><div class="tw big"><table><thead><tr><th>Control</th><th>Required</th><th>Level after review</th><th>Result</th><th>Gap found</th><th>Deadline</th><th>Response: evidence</th><th>Corrective plan</th><th>Priority</th><th>Status</th><th>SAMA observation</th></tr></thead><tbody id="gt"></tbody></table></div></div>
+    <div class="cards" id="gcards"></div><div class="tw big"><table><thead><tr><th>Control</th><th>Requirement</th><th>Required</th><th>Level after review</th><th>Result</th><th>Gap found</th><th>Deadline</th><th>Response: evidence</th><th>Corrective plan</th><th>Priority</th><th>Status</th><th>SAMA observation</th></tr></thead><tbody id="gt"></tbody></table></div></div>
 </section>
 
 <section class="view" id="v-how">
@@ -136,8 +141,7 @@ html = f"""<!DOCTYPE html>
     </tbody></table></div></div>
   <div class="panel"><div class="ph"><h2>Rating rules · قواعد التقييم</h2></div>
     <ul class="list">
-      <li>The required level is <b>3</b>. For banks it is <b>4</b> in 3.3.14 to 3.3.17 (Event, Incident, Threat and Vulnerability Management).</li>
-      <li>For organizations that are not banks, 3.2.3, 3.3.12 and 3.3.13 do not apply (section 1.4).</li>
+      <li>The required level is fixed: <b>3</b> for all controls, and <b>4</b> in 3.3.14 to 3.3.17 (Event, Incident, Threat and Vulnerability Management).</li>
       <li>A control without a justification or evidence is a gap and counts as level 0.</li>
       <li>The level used is SAMA's if entered, otherwise internal audit's, otherwise management's.</li>
     </ul>
@@ -152,12 +156,13 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}})[c]);
 const cls=r=>{{r=String(r);return r.startsWith("✓")?"G":r.startsWith("▲")?"A":r.startsWith("✗")?"R":"X"}};
 const evl=t=>String(t||"").split("\\n").map(l=>`<div class="evi${{l.startsWith("Folder")?" fo":""}}">${{esc(l)}}</div>`).join("");
+const tp=x=>x.ten?`<div class="tp">${{esc(x.ten)}} · <span dir="rtl" lang="ar">${{esc(x.tar)}}</span></div>`:"";
 const tag=r=>r?`<span class="st ${{cls(r)}}">${{esc(r)}}</span>`:"";
 const I=D.items, S=D.subs;
 const res=I.filter(x=>x.res), met=res.filter(x=>cls(x.res)==="G").length, gaps=res.filter(x=>"AR".includes(cls(x.res))).length;
 $("#cards").innerHTML=[["Controls · عدد الضوابط",I.length,""],["At required level · وصلت المطلوب",met,"c-good"],["Gaps · الفجوات",gaps,"c-bad"],["At required level % · النسبة",Math.round(met/res.length*100)+"%","c-acc"]]
  .map(([k,n,c])=>`<div class="kpi"><span>${{k}}</span><b class="${{c}}">${{n}}</b></div>`).join("");
-const groups=[["G","Meets required level · وصل المطلوب","var(--good)"],["A","1 level below · أقل بمستوى","var(--warn)"],["R","2+ levels below · أقل بمستويين أو أكثر","var(--bad)"],["X","Not applicable · لا ينطبق","var(--na)"]];
+const groups=[["G","Meets required level · وصل المطلوب","var(--good)"],["A","1 level below · أقل بمستوى","var(--warn)"],["R","2+ levels below · أقل بمستويين أو أكثر","var(--bad)"]];
 let off=25, arcs="";
 const counts=groups.map(g=>S.filter(s=>cls(s.st)===g[0]).length);
 groups.forEach((g,i)=>{{const p=counts[i]/S.length*100; if(p>0) arcs+=`<circle cx="21" cy="21" r="15.9" fill="none" stroke="${{g[2]}}" stroke-width="6" stroke-dasharray="${{p}} ${{100-p}}" stroke-dashoffset="${{off}}"></circle>`; off-=p;}});
@@ -169,20 +174,20 @@ function chips(el,items,get,set,cb){{el.innerHTML=items.map(([v,t])=>`<button cl
 let fd="all", fi="all", fp="all";
 function ra(){{const a=I.filter(x=>(fd==="all"||x.dom===fd)&&(fi==="all"||(fi==="no"?x.ia.startsWith("Evidence"):x.ia.startsWith("Satisfactory"))));
  $("#ca").textContent=a.length+" of "+I.length+" controls";
- $("#at").innerHTML=a.map(x=>`<tr><td class="m">${{esc(x.no)}}</td><td class="t">${{esc(x.text)}}</td><td class="m">${{x.req}}</td><td class="m">${{x.lvl}}</td><td class="w">${{x.why?esc(x.why):'<span class="st R">No justification</span>'}}</td><td class="w">${{evl(x.ev)}}</td><td>${{x.ia?`<span class="st ${{x.ia.startsWith("Satisfactory")?"G":"R"}}">${{esc(x.ia)}}</span>`:""}}${{x.ial!==""?` <span class="m">level ${{x.ial}}</span>`:""}}</td><td class="w">${{esc(x.gap)}}</td></tr>`).join("");}}
+ $("#at").innerHTML=a.map(x=>`<tr><td class="m">${{esc(x.no)}}${{tp(x)}}</td><td class="t">${{esc(x.text)}}</td><td class="m">${{x.req}}</td><td class="m">${{x.lvl}}</td><td class="w">${{x.why?esc(x.why):'<span class="st R">No justification</span>'}}</td><td class="w">${{evl(x.ev)}}</td><td>${{x.ia?`<span class="st ${{x.ia.startsWith("Satisfactory")?"G":"R"}}">${{esc(x.ia)}}</span>`:""}}${{x.ial!==""?` <span class="m">level ${{x.ial}}</span>`:""}}</td><td class="w">${{esc(x.gap)}}</td></tr>`).join("");}}
 function rg(){{const a=I.filter(x=>"AR".includes(cls(x.res))&&(fp==="all"||(fp==="none"?!x.pri:x.pri===fp)));
  $("#cg").textContent=a.length+" gaps";
- $("#gt").innerHTML=a.map(x=>`<tr><td class="m">${{esc(x.no)}}</td><td class="m">${{x.req}}</td><td class="m">${{x.after}}</td><td>${{tag(x.res)}}</td><td class="w">${{esc(x.gap)}}</td><td class="m">${{esc(x.due)}}</td><td class="w">${{esc(x.resp)}}</td><td class="w">${{esc(x.plan)}}</td><td>${{x.pri?`<span class="st ${{x.pri==="P1"?"R":x.pri==="P2"?"A":"X"}}">${{x.pri}}</span>`:""}}</td><td class="w">${{esc(x.st)}}</td><td class="w">${{x.obs?esc(x.obs)+(x.sama!==""?" (level "+x.sama+")":""):""}}</td></tr>`).join("");}}
+ $("#gt").innerHTML=a.map(x=>`<tr><td class="m">${{esc(x.no)}}${{tp(x)}}</td><td class="t">${{esc(x.text)}}</td><td class="m">${{x.req}}</td><td class="m">${{x.after}}</td><td>${{tag(x.res)}}</td><td class="w">${{esc(x.gap)}}</td><td class="m">${{esc(x.due)}}</td><td class="w">${{esc(x.resp)}}</td><td class="w">${{esc(x.plan)}}</td><td>${{x.pri?`<span class="st ${{x.pri==="P1"?"R":x.pri==="P2"?"A":"X"}}">${{x.pri}}</span>`:""}}</td><td class="w">${{esc(x.st)}}</td><td class="w">${{x.obs?esc(x.obs)+(x.sama!==""?" (level "+x.sama+")":""):""}}</td></tr>`).join("");}}
 chips($("#fd"),[["all","All domains"],...D.doms.map(d=>[d,d])],()=>fd,v=>{{fd=v;al=LIM}},()=>ra());
 chips($("#fi"),[["all","All"],["ok","Satisfactory"],["no","Evidence not sufficient"]],()=>fi,v=>{{fi=v;al=LIM}},()=>ra());
 chips($("#fp"),[["all","All"],["P1","P1"],["P2","P2"],["P3","P3"],["none","No plan yet"]],()=>fp,v=>{{fp=v;gl=LIM}},()=>rg());
 const F=(k,v)=>v===""||v==null?"":`<div class="f"><em>${{k}}</em>${{esc(v)}}</div>`;
 const LIM=30; let al=LIM, gl=LIM;
-function acard(x){{return `<div class="card"><div class="top"><b>${{esc(x.no)}}</b>${{tag(x.res)}}</div>
+function acard(x){{return `<div class="card"><div class="top"><b>${{esc(x.no)}}</b>${{tag(x.res)}}</div>${{tp(x)}}
  <div class="meta"><span>Required ${{x.req}}</span><span>Level ${{x.lvl}}</span>${{x.ial!==""?`<span>Audit level ${{x.ial}}</span>`:""}}</div>
  <p>${{esc(x.text)}}</p>${{x.why?F("Justification · التبرير",x.why):'<div class="f"><em>Justification · التبرير</em><span class="st R">No justification</span></div>'}}${{x.ev?`<div class="f"><em>Evidence · الأدلة</em>${{evl(x.ev)}}</div>`:""}}
  ${{x.ia?`<div class="f"><em>Internal audit · المراجعة الداخلية</em><span class="st ${{x.ia.startsWith("Satisfactory")?"G":"R"}}">${{esc(x.ia)}}</span></div>`:""}}${{F("Gap found · الفجوة",x.gap)}}</div>`}}
-function gcard(x){{return `<div class="card"><div class="top"><b>${{esc(x.no)}}</b>${{tag(x.res)}}</div>
+function gcard(x){{return `<div class="card"><div class="top"><b>${{esc(x.no)}}</b>${{tag(x.res)}}</div>${{tp(x)}}<p>${{esc(x.text)}}</p>
  <div class="meta"><span>Required ${{x.req}}</span><span>After review ${{x.after}}</span>${{x.pri?`<span class="st ${{x.pri==="P1"?"R":x.pri==="P2"?"A":"X"}}">${{x.pri}}</span>`:""}}${{x.due?`<span>Deadline ${{esc(x.due)}}</span>`:""}}</div>
  ${{F("Gap found · الفجوة",x.gap)}}${{F("Response: evidence · الرد بالأدلة",x.resp)}}${{F("Corrective plan · الخطة التصحيحية",x.plan)}}${{F("Status · الحالة",x.st)}}${{x.obs?F("SAMA observation · ملاحظة ساما",x.obs+(x.sama!==""?" (level "+x.sama+")":"")):""}}</div>`}}
 function more(list,n,id,fn,inc){{const el=$(id);el.innerHTML=list.slice(0,n).map(fn).join("")+(list.length>n?`<button type="button" class="more">Show more (${{list.length-n}} left)</button>`:"");const b=el.querySelector(".more");if(b)b.onclick=inc}}
