@@ -26,8 +26,7 @@ A simpler, new version of my [SAMA CSF tool](../sama-tool/). It follows how a se
 
 ## Rating rules
 
-- Rating uses SAMA's maturity model (Table 1): levels 0 to 5, cumulative. The required level is 3. For a bank it is 4 in 3.3.14 to 3.3.17 (Event, Incident, Threat and Vulnerability Management).
-- For an organization that is not a bank, 3.2.3, 3.3.12 and 3.3.13 do not apply (section 1.4).
+- Rating uses SAMA's maturity model (Table 1): levels 0 to 5, cumulative. The required level is fixed in the tool: 3 for all controls, and 4 for 3.3.14 to 3.3.17 (Event, Incident, Threat and Vulnerability Management). Nobody chooses it.
 - A control without a justification or evidence is a gap and counts as level 0.
 - Evidence not sufficient with no level from internal audit counts as below the required level.
 - The level used is SAMA's if entered, otherwise internal audit's, otherwise management's.

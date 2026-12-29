@@ -1,5 +1,10 @@
 # Changelog: SAMA CSF Self-Assessment tool v2
 
+## v2.0.2 (2026-12-29)
+
+- The required level is fixed: 3 for all controls and 4 for 3.3.14 to 3.3.17. The organization type choice (Bank / Other) and the Not applicable status were removed.
+- Governance (3.1.1) sample: a short topic, justification and evidence written for each control.
+
 ## v2.0.1 (2026-12-29)
 
 - Sample data: each subdomain now has realistic, specific evidence (named documents with version and approval date, implementation records, the KPI report, and for level 4 the KRI dashboard and effectiveness review) and a justification that refers to them. Kept in `src/evidence.py`.
@@ -14,7 +19,7 @@ A new tool, built from scratch after feedback from a banking GRC practitioner. V
 - **Per control item:** 329 items (the a, b, c parts of SAMA's 149 control considerations), instead of 32 subdomains with 14 Yes / No criteria each.
 - **Level entered directly** from 0 to 5 (SAMA Table 1), with the justification first and the evidence in a separate column.
 - **Missing justification or evidence** makes the control a gap, counted as level 0.
-- **Required level** is 3, and 4 for banks in 3.3.14 to 3.3.17. For other organizations, 3.2.3, 3.3.12 and 3.3.13 are not applicable.
+- **Required level** is 3, and 4 in 3.3.14 to 3.3.17.
 
 ### Review stages
 
@@ -26,7 +31,7 @@ A new tool, built from scratch after feedback from a banking GRC practitioner. V
 ### Layout
 
 - 4 sheets: Cover, Self-Assessment, Gaps, Summary. Bilingual headers (English and Arabic).
-- Result labels compare the level with the required level: Meets required level, 1 level below, 2+ levels below, No justification, No evidence, Evidence not sufficient, Not applicable.
+- Result labels compare the level with the required level: Meets required level, 1 level below, 2+ levels below, No justification, No evidence, Evidence not sufficient.
 - Summary: four numbers, one chart of subdomains by status, and one table of the 32 subdomains.
 
 ### Removed from v1
