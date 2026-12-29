@@ -189,7 +189,7 @@ h1 .ar{display:block;font-size:.8em;margin-top:4px;text-align:left}
 })();
 </script>
 <nav class="tabs" aria-label="Views">
-  <a href="#summary">Summary<small dir="rtl" lang="ar">الملخص</small></a><a href="#assessment">1. Self-Assessment<small dir="rtl" lang="ar">التقييم الذاتي</small></a><a href="#gaps">2. Gaps<small dir="rtl" lang="ar">الفجوات</small></a><a href="#how">How it works<small dir="rtl" lang="ar">طريقة العمل</small></a>
+  <a href="#assessment">1. Self-Assessment<small dir="rtl" lang="ar">التقييم الذاتي</small></a><a href="#gaps">2. Gaps<small dir="rtl" lang="ar">الفجوات</small></a><a href="#summary">3. Summary<small dir="rtl" lang="ar">الملخص</small></a><a href="#how">How it works<small dir="rtl" lang="ar">طريقة العمل</small></a>
 </nav>
 
 <section class="view" id="v-summary">
@@ -231,7 +231,7 @@ h1 .ar{display:block;font-size:.8em;margin-top:4px;text-align:left}
     </tbody></table></div></div>
   <div class="panel"><div class="ph"><h2>Rating rules · قواعد التقييم</h2></div>
     <ul class="list">
-      <li>The required level is fixed: <b>3</b> for all controls, and <b>4</b> in 3.3.14 to 3.3.17 (Event, Incident, Threat and Vulnerability Management).</li>
+      <li>The required level is fixed: <b>3</b> for all controls, the minimum set in SAMA CSF section 2.4, and <b>4</b> in 3.3.14 to 3.3.17 (Event, Incident, Threat and Vulnerability Management), following banking practice for detection and response. Level 4 for these four is not written in the published framework.</li>
       <li>A control without a justification or evidence is a gap and counts as level 0.</li>
       <li>The level used is SAMA's if entered, otherwise internal audit's, otherwise management's.</li>
     </ul>
@@ -285,8 +285,8 @@ const _ra=ra, _rg=rg;
 ra=function(){_ra();const a=I.filter(x=>(fd==="all"||x.dom===fd)&&(fi==="all"||(fi==="no"?x.ia.startsWith("Evidence"):x.ia.startsWith("Satisfactory"))));more(a,al,"#acards",acard,()=>{al+=LIM;ra()})};
 rg=function(){_rg();const a=I.filter(x=>"AR".includes(cls(x.res))&&(fp==="all"||(fp==="none"?!x.pri:x.pri===fp)));more(a,gl,"#gcards",gcard,()=>{gl+=LIM;rg()})};
 ra(); rg();
-const V=["summary","assessment","gaps","how"];
-function show(){const h=location.hash.replace("#","");const v=V.includes(h)?h:"summary";V.forEach(x=>$("#v-"+x).classList.toggle("on",x===v));document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+v?"page":"false"))}
+const V=["assessment","gaps","summary","how"];
+function show(){const h=location.hash.replace("#","");const v=V.includes(h)?h:"assessment";V.forEach(x=>$("#v-"+x).classList.toggle("on",x===v));document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+v?"page":"false"))}
 window.addEventListener("hashchange",show);show();
 </script>
 </body>
