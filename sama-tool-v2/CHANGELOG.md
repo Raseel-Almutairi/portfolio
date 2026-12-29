@@ -1,5 +1,10 @@
 # Changelog: SAMA CSF Self-Assessment tool v2
 
+## v2.0.1 (2026-12-29)
+
+- Sample data: each subdomain now has realistic, specific evidence (named documents with version and approval date, implementation records, the KPI report, and for level 4 the KRI dashboard and effectiveness review) and a justification that refers to them. Kept in `src/evidence.py`.
+- Web view: each evidence document shows on its own line.
+
 ## v2.0 (2026-12-28)
 
 A new tool, built from scratch after feedback from a banking GRC practitioner. Version 1 (v1.6) stays in [sama-tool](../sama-tool/).
