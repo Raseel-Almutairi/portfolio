@@ -102,7 +102,6 @@ for ws, cl in ((asw, sa_cols), (gw, g_cols)):
         c = ws.cell(HR, i, f"{en}\n{ar}"); c.font = fnt(10, True, "FFFFFF"); c.fill = BLUE; c.alignment = MID; c.border = BOX
         ws.column_dimensions[openpyxl.utils.get_column_letter(i)].width = w
     ws.row_dimensions[HR].height = 48
-for k in (6, 7, 8): gw.cell(HR, k).fill = fill("0B6E4F")   # SAMA stage
 for c_ in ("K", "L"): asw.column_dimensions[c_].hidden = True   # helpers: subdomain ID, domain
 gw.column_dimensions["M"].hidden = True                          # helper: final maturity level
 random.seed(11)
@@ -219,8 +218,7 @@ for dom, sid, sname in subs:
         for k in range(1, len(g_cols) + 1):
             c = gw.cell(r, k); c.border = BOX; c.font = fnt(9.5, k == 1, "1A1A1A" if k > 4 else "444444")
             c.alignment = MID if k in (1, 3, 4, 5, 6, 8, 11) else WRAP
-            if k in (6, 7, 8): c.fill = fill("E2F0D9")
-            elif k in (9, 10, 11): c.fill = INPUT
+            if k in (9, 10, 11): c.fill = INPUT
             elif k in (3, 4, 5, 12): c.fill = CALC
         gw.cell(r, 8).number_format = "dd-mmm-yyyy"
         _lines = max(text.count("\n") + 1 + len(text) // 55, *[len(str(gw.cell(r, k).value or "")) // 40 + 1 + str(gw.cell(r, k).value or "").count("\n") for k in (7, 9, 10)])
