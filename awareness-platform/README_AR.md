@@ -12,12 +12,11 @@
 
 ## العرض
 
-- **[عرض المنصة](https://script.google.com/macros/s/AKfycby3lLdRTb29v6zFnUgfbYE7cDZ3LTwllojizCbyyhN3W9yUTNHNDWLeX6JfvQvmTbQklg/exec)** · مبنية وتعمل على Google Apps Script، وتقرأ الخطة مباشرة من Google Sheets · بيانات نموذجية، بالعربي والإنجليزي
+- **[عرض المنصة](https://script.google.com/macros/s/AKfycby3lLdRTb29v6zFnUgfbYE7cDZ3LTwllojizCbyyhN3W9yUTNHNDWLeX6JfvQvmTbQklg/exec)** · مبنية وتعمل على Google Apps Script، وتقرأ الخطة مباشرة من Google Sheets · بيانات وهمية، بالعربي والإنجليزي
 
 ## التحميل
 
 - **[⬇ قالب Excel فارغ (عربي)](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_AR.xlsx)** · **[إنجليزي](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_EN.xlsx)**
-- **[⬇ ملف Excel نموذجي (عربي)](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Sample_AR.xlsx)** · **[إنجليزي](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Sample_EN.xlsx)**
 
 ## المنصة
 
@@ -32,19 +31,19 @@
 
 ## ملف Excel
 
-القالب الفارغ والملف النموذجي فيهم نفس الأوراق. النموذجي معبّأ ببرنامجي الوهمي لعامي 2026 و2027، عشان تشوف شكل كل ورقة وهي مكتملة.
+وعشان تشوف شكل الأوراق وهي معبّأة، افتح المنصة: تقرأ نفس الملف معبّأ ببرنامجي الوهمي لعامي 2026 و2027.
 
-| الورقة | الغرض منها | في الملف النموذجي |
-|---|---|---|
-| نظرة عامة | مؤشرات البرنامج (تنحسب تلقائيًا)، وبيانات الوثيقة، ومحتويات الملف | Nova Tech، 2027 |
-| لوحة المتابعة | نسبة الإنجاز، والمتأخر، والقادم، وتوزيع الحالات، والإنجاز حسب الربع والقناة، وتغطية ECC. كلها معادلات وما تحتاج تكتب فيها شي | 27 من 46 مكتملة، و4 متأخرة |
-| الخطة السنوية | أنشطة سنتك: الربع والشهر والتاريخ والقناة والفئة والمسؤول والمؤشر المتوقع والحالة وتاريخ الإنجاز ورابط الدليل والملاحظات وضابط ECC | 46 نشاطًا |
-| أرشيف السنة السابقة | أنشطة السنة الماضية المنفّذة، للمقارنة والبناء عليها. اسمها في النموذجي *أرشيف 2026* | 31 نشاطًا من 2026 |
-| المواءمة مع ECC | كل ضابط من 1-9 و1-10، وكيف يحققه البرنامج، والأنشطة المرتبطة (تنحسب تلقائيًا)، والأدلة اللي تحتفظ فيها | 13 من 13 مغطّاة |
-| مكتبة المحتوى | قنوات التوعية الـ13: الهدف وأفضل استخدام والحجم والمؤشر والمسؤول | جاهزة للاستخدام |
-| محاور الورش | محاور الورش المتخصصة الأربع وأهدافها، بأسمائها كما في الدليل الإرشادي | جاهزة للاستخدام |
-| المؤشرات | مؤشرات الأثر ومستهدفاتها، السنة السابقة مقابل الحالية | نتائج 2026 مقابل 2027 |
-| استبيان الوعي | 5 أسئلة عن التوعية السابقة، لبداية السنة ونهايتها | جاهز للاستخدام |
+| الورقة | الغرض منها |
+|---|---|
+| نظرة عامة | مؤشرات البرنامج (تنحسب تلقائيًا)، وبيانات الوثيقة، ومحتويات الملف |
+| لوحة المتابعة | نسبة الإنجاز، والمتأخر، والقادم، وتوزيع الحالات، والإنجاز حسب الربع والقناة، وتغطية ECC. كلها معادلات وما تحتاج تكتب فيها شي |
+| الخطة السنوية | أنشطة سنتك: الربع والشهر والتاريخ والقناة والفئة والمسؤول والمؤشر المتوقع والحالة وتاريخ الإنجاز ورابط الدليل والملاحظات وضابط ECC |
+| أرشيف السنة السابقة | أنشطة السنة الماضية المنفّذة، للمقارنة والبناء عليها. |
+| المواءمة مع ECC | كل ضابط من 1-9 و1-10، وكيف يحققه البرنامج، والأنشطة المرتبطة (تنحسب تلقائيًا)، والأدلة اللي تحتفظ فيها |
+| مكتبة المحتوى | قنوات التوعية الـ13: الهدف وأفضل استخدام والحجم والمؤشر والمسؤول |
+| محاور الورش | محاور الورش المتخصصة الأربع وأهدافها، بأسمائها كما في الدليل الإرشادي |
+| المؤشرات | مؤشرات الأثر ومستهدفاتها، السنة السابقة مقابل الحالية |
+| استبيان الوعي | 5 أسئلة عن التوعية السابقة، لبداية السنة ونهايتها |
 
 ملف Excel يعمل وحده للمتابعة بدون أي برمجة: قوائم منسدلة للحالات، وألوان للحالات، وتغطية ضوابط ECC محسوبة بالمعادلات.
 
@@ -72,7 +71,7 @@
 
 **1. حمّل الملف**
 
-حمّل [القالب الفارغ](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_AR.xlsx) ([إنجليزي](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_EN.xlsx)). وإذا تبي تشوف مثالًا معبّأ قبل، افتح [الملف النموذجي](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Sample_AR.xlsx).
+حمّل [القالب الفارغ](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_AR.xlsx) ([إنجليزي](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_EN.xlsx)).
 
 **2. عبّئ الغلاف (نظرة عامة)**
 
@@ -119,7 +118,7 @@
 
 **1. جهّز الشيت**
 
-1. حمّل الملف العربي ([الفارغ](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_AR.xlsx) أو [النموذجي](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Sample_AR.xlsx)).
+1. حمّل [القالب العربي](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_AR.xlsx).
 2. ارفعه إلى Google Drive، واضغط عليه بالزر الأيمن واختر **فتح باستخدام ← جداول بيانات Google**.
 3. اختر **ملف ← حفظ بتنسيق جداول بيانات Google**، لأن المنصة ما تقرأ ملف ‎.xlsx نفسه.
 

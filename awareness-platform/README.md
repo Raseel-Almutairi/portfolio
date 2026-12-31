@@ -10,12 +10,11 @@ I delivered the 2026 awareness plan (31 activities) in line with ECC and tracked
 
 ## Open
 
-- **[Open the platform](https://script.google.com/macros/s/AKfycby3lLdRTb29v6zFnUgfbYE7cDZ3LTwllojizCbyyhN3W9yUTNHNDWLeX6JfvQvmTbQklg/exec)** · built and running on Google Apps Script, reading the plan live from Google Sheets · sample data, Arabic and English
+- **[Open the platform](https://script.google.com/macros/s/AKfycby3lLdRTb29v6zFnUgfbYE7cDZ3LTwllojizCbyyhN3W9yUTNHNDWLeX6JfvQvmTbQklg/exec)** · built and running on Google Apps Script, reading the plan live from Google Sheets · fictional data, Arabic and English
 
 ## Download
 
 - **[⬇ Blank Excel template (English)](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_EN.xlsx)** · **[Arabic](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_AR.xlsx)**
-- **[⬇ Sample Excel file (English)](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Sample_EN.xlsx)** · **[Arabic](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Sample_AR.xlsx)**
 
 ## The platform
 
@@ -30,19 +29,19 @@ I delivered the 2026 awareness plan (31 activities) in line with ECC and tracked
 
 ## The Excel file
 
-The blank template and the sample file have the same sheets. The sample is filled with my fictional 2026–2027 program so you can see how each sheet looks when it's complete.
+To see how the sheets look when filled, open the platform: it reads the same file filled with my fictional 2026–2027 program.
 
-| Sheet | What it is for | In the sample |
-|---|---|---|
-| Overview | Program indicators (calculated), document details and the file contents | Nova Tech, 2027 |
-| Tracking Dashboard | Completion rate, overdue and upcoming activities, status breakdown, progress by quarter and by channel, and ECC coverage. All formulas, nothing to type | 27 of 46 completed, 4 overdue |
-| Annual Plan | Your activities for the year: quarter, month, date, channel, audience, owner, expected indicator, status, completion date, evidence link, notes and ECC control | 46 activities |
-| Previous Year Archive | Last year's delivered activities, to compare and build on. In the sample it's called *2026 Archive* | 31 activities from 2026 |
-| ECC Alignment | Each control in 1-9 and 1-10, how the program meets it, the linked activities (counted automatically) and the evidence to keep | 13 of 13 covered |
-| Content Library | The 13 awareness channels: purpose, best use, size, indicator and owner | Ready to use |
-| Workshop Topics | Topics and objectives of the 4 specialized workshops, named as in the NCA guide | Ready to use |
-| Indicators | Impact indicators with targets, previous year vs current year | 2026 vs 2027 results |
-| Awareness Survey | 5 questions about past awareness, for the start and end of the year | Ready to use |
+| Sheet | What it is for |
+|---|---|
+| Overview | Program indicators (calculated), document details and the file contents |
+| Tracking Dashboard | Completion rate, overdue and upcoming activities, status breakdown, progress by quarter and by channel, and ECC coverage. All formulas, nothing to type |
+| Annual Plan | Your activities for the year: quarter, month, date, channel, audience, owner, expected indicator, status, completion date, evidence link, notes and ECC control |
+| Previous Year Archive | Last year's delivered activities, to compare and build on. |
+| ECC Alignment | Each control in 1-9 and 1-10, how the program meets it, the linked activities (counted automatically) and the evidence to keep |
+| Content Library | The 13 awareness channels: purpose, best use, size, indicator and owner |
+| Workshop Topics | Topics and objectives of the 4 specialized workshops, named as in the NCA guide |
+| Indicators | Impact indicators with targets, previous year vs current year |
+| Awareness Survey | 5 questions about past awareness, for the start and end of the year |
 
 The Excel file works on its own for tracking, with no code: status dropdowns, status colors and ECC coverage calculated by formulas.
 
@@ -70,7 +69,7 @@ There are two ways, and it is **the same file** for both. Start in Excel and mov
 
 **1. Get the file**
 
-Download the [blank template](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_EN.xlsx) ([Arabic](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_AR.xlsx)). To see a filled example first, open the [sample file](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Sample_EN.xlsx).
+Download the [blank template](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_EN.xlsx) ([Arabic](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_AR.xlsx)).
 
 **2. Fill in the cover (Overview)**
 
@@ -117,7 +116,7 @@ The platform reads the Arabic Excel file and ignores the Tracking Dashboard shee
 
 **1. Prepare the sheet**
 
-1. Download the Arabic file ([blank](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_AR.xlsx) or [sample](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Sample_AR.xlsx)).
+1. Download the [Arabic template](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_AR.xlsx).
 2. Upload it to Google Drive, right-click it and choose **Open with → Google Sheets**.
 3. Choose **File → Save as Google Sheets**. The platform cannot read the .xlsx file itself.
 
@@ -158,7 +157,7 @@ The dashboard and activities come from the sheet. A few things are written in `I
 
 | What | Where in `Index.html` |
 |---|---|
-| Today's date and demo content | `DEMO_TODAY` is set to 1 October 2027 for the demo, which also shows sample evidence and notes. Set it to `''` to use the real date: evidence then comes only from the *Reference link* column and notes only from the sheet |
+| Today's date and demo content | `DEMO_TODAY` is set to 1 October 2027 for the demo, which also shows demo evidence and notes. Set it to `''` to use the real date: evidence then comes only from the *Reference link* column and notes only from the sheet |
 | Archive year and activities | `ARCDATA` and the year buttons |
 | Impact, Automation and About pages | The sections `id="impact"`, `id="automation"` and `id="about"` |
 | Name and links | The About page and the footer of the side menu |

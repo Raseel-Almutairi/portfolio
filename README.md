@@ -14,7 +14,7 @@ An annual awareness program aligned with NCA ECC 1-9 and 1-10 (46 activities, 13
 <img src="awareness-platform/screenshot.png" alt="Cybersecurity awareness program platform">
 
 - [Open the platform](https://script.google.com/macros/s/AKfycby3lLdRTb29v6zFnUgfbYE7cDZ3LTwllojizCbyyhN3W9yUTNHNDWLeX6JfvQvmTbQklg/exec) · built on Google Apps Script · [Details](awareness-platform/)
-- **Excel:** Sample ([EN](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Sample_EN.xlsx) · [AR](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Sample_AR.xlsx)) · Blank ([EN](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_EN.xlsx) · [AR](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_AR.xlsx))
+- **Excel template:** [English](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_EN.xlsx) · [Arabic](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_AR.xlsx)
 
 ## 2. SAMA Cyber Security Framework Self-Assessment Tool · v2.0 (new)
 
@@ -58,7 +58,7 @@ A compliance tracker for 8 sets of NCA (National Cybersecurity Authority) contro
 برنامج توعية سنوي متوافق مع ضوابط ECC 1-9 و1-10 (46 نشاطًا عبر 13 قناة و4 ورش متخصصة)، يُدار من Google Sheets ويُتابَع في منصة Google Apps Script بالعربي والإنجليزي: نسبة الإنجاز والمتأخر، والأدلة، ومؤشرات الأثر بين 2026 و2027، وطلبات التصميم والاستبيانات التلقائية.
 
 - [عرض المنصة](https://script.google.com/macros/s/AKfycby3lLdRTb29v6zFnUgfbYE7cDZ3LTwllojizCbyyhN3W9yUTNHNDWLeX6JfvQvmTbQklg/exec) · مبنية على Google Apps Script · [التفاصيل](awareness-platform/README_AR.md)
-- **Excel:** نموذجي ([عربي](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Sample_AR.xlsx) · [إنجليزي](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Sample_EN.xlsx)) · فارغ ([عربي](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_AR.xlsx) · [إنجليزي](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_EN.xlsx))
+- **قالب Excel:** [عربي](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_AR.xlsx) · [إنجليزي](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_EN.xlsx)
 
 ### 2. أداة التقييم الذاتي لإطار ساما للأمن السيبراني · الإصدار 2.0 (جديد)
 
