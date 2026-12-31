@@ -572,7 +572,10 @@ const pct=v=>typeof v!=='number'?NaN:(v<=1.0001?v*100:v);
 const fp=v=>isFinite(v)?(Math.round(v*10)/10)+'%':'–';
 const iso=r=>typeof r==='string'&&/^\d{4}-\d\d-\d\d$/.test(r)?r:'';
 const nd=i=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(i||'');return m?(+m[3])+' '+MONN(+m[2]-1)+' '+m[1]:''};
-// نسخة عرض: تاريخ افتراضي داخل سنة الخطة عشان تظهر المتأخرة والقادمة بشكل واقعي
+// نسخة عرض: تاريخ افتراضي داخل سنة الخطة، ويشغّل الأدلة والملاحظات التوضيحية.
+// للاستخدام الفعلي: اجعلها '' فتُحسب المتأخرة والقادمة على تاريخ اليوم، وتظهر الأدلة من عمود «رابط المرجع» فقط.
+// Demo: a fixed date inside the plan year that also turns on sample evidence and notes.
+// Real use: set it to '' to use today's date and show evidence only from the Reference link column.
 const DEMO_TODAY='2027-10-01';
 const nowD=()=>DEMO_TODAY?new Date(DEMO_TODAY+'T12:00:00'):new Date();
 const todayStr=()=>{const n=nowD();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
@@ -602,7 +605,7 @@ function evState(p){const link=String(p&&p.link||'').trim();
  if(/^https:\/\//.test(link)){if(!p||!p.aprcol)return{s:'ok',link:link};return{s:APPR.test(String(p.appr||'').trim())?'ok':'pending',link:link}}
  if(EVFOLDER)return{s:'folder',link:EVFOLDER};
  // نسخة عرض: الأنشطة المكتملة لها دليل وهمي
- if(p&&p.st==='منجز')return{s:'demo'};return{s:'none'}}
+ if(DEMO_TODAY&&p&&p.st==='منجز')return{s:'demo'};return{s:'none'}}
 function dcount(iso){const t=nowD();const td=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate());const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(iso||'');if(!m)return null;return Math.round((Date.UTC(+m[1],+m[2]-1,+m[3])-td)/864e5)}
 
 let SET=null,SENT={};
@@ -612,7 +615,7 @@ function parseComms(){SET=null;SENT={};const st=T('إعدادات التنبيه
  const lg=T('سجل طلبات التصميم');if(lg){const h=lg.d[0];const k=hidx(h,'المفتاح'),d=hidx(h,'تاريخ الإرسال'),w=hidx(h,'الطريقة');lg.d.slice(1).forEach(r=>{if(r[k])SENT[r[k]]=(w>-1&&r[w]==='مسودة'?'مسودة جاهزة ':'أُرسل ')+r[d].split(' ')[0]})}}
 const secret=p=>/تصي[ّ]?د/.test(p.type)&&/حملة/.test(p.type+' '+p.title);
 function reqCell(p){if(secret(p))return L('confidential');const key=p.sheet+'|'+p.title+'|'+p.iso;if(SENT[key])return esc(SENT[key]);
- if(!SET||!SET.on){if(p.st==='منجز')return A('أُرسل إلى التواصل الداخلي ✓','Sent to Internal Communications ✓');if(p.st==='ملغي')return A('أُلغي الطلب مع إلغاء النشاط','Cancelled with the activity');if(p.st==='مؤجل')return A('يُرسل بعد تحديد الموعد الجديد','Sent once a new date is set');return A('يُرسل قبل الموعد بأسبوع','Sent one week before the date')}
+ if(!SET||!SET.on){if(!DEMO_TODAY)return '—';if(p.st==='منجز')return A('أُرسل إلى التواصل الداخلي ✓','Sent to Internal Communications ✓');if(p.st==='ملغي')return A('أُلغي الطلب مع إلغاء النشاط','Cancelled with the activity');if(p.st==='مؤجل')return A('يُرسل بعد تحديد الموعد الجديد','Sent once a new date is set');return A('يُرسل قبل الموعد بأسبوع','Sent one week before the date')}
  if(!SET||!SET.to||!SET.on||!p.iso||p.st==='منجز'||p.st==='ملغي'||p.st==='مؤجل')return '—';
  if(!SET.types.includes('الكل')&&!SET.types.some(t=>p.type.includes(t)))return '—';
  return L('withReq')+' '+esc(MONN(parseInt(p.iso.slice(5,7))-1)||'');}
@@ -703,8 +706,8 @@ function openDetail(i){const p=PLAN[i];if(!p)return;const ct=catOf(p),es=evState
  const head=`<div class="md-top"><span class="cbadge" style="--cbg:${ct.c}22;--cfg:${ct.c}">${esc(p.type||ct.l)}</span>${pill(p.raw)}</div><h3 class="md-title">${esc(p.title)}</h3>`;
  $('#mdBody').innerHTML= wk
   ? head+row(L('mdPlanned'),p.iso?esc(nd(p.iso)||p.date):(secret(p)?A('سري · تُنفَّذ دون إشعار مسبق','Confidential · run without prior notice'):A('مستمر طوال العام','Ongoing all year')))+row(L('mdAudience'),esc(aud(p)))+wsSec
-  : head+row(L('mdPlanned'),p.iso?esc(nd(p.iso)||p.date):(secret(p)?A('سري · تُنفَّذ دون إشعار مسبق','Confidential · run without prior notice'):A('مستمر طوال العام','Ongoing all year')))+row(L('mdActual'),p.doneDate?esc(nd(p.doneDate)||p.doneDate):(p.st==='منجز'?esc(nd(p.iso)||A('ضمن فترة الحملة','During campaign')):p.st==='ملغي'?A('أُلغي النشاط','Activity cancelled'):p.st==='مؤجل'?A('بانتظار الموعد الجديد','Awaiting new date'):isOverdue(p,todayStr())?A('لم يُنفَّذ بعد (متأخر)','Not delivered yet (overdue)'):A('لم يُنفَّذ بعد','Not delivered yet')))+
-    row(L('mdAudience'),esc(aud(p)))+row(L('mdEvidence'),secret(p)?L('confidential'):(ev||(p.st==='ملغي'?A('لا يوجد، النشاط ملغي','None, activity cancelled'):A('يُرفق بعد التنفيذ','Attached after delivery'))))+row(L('mdNotes'),p.note?esc(p.note):esc(demoNote(p)))+row(L('mdReq'),reqCell(p))+
+  : head+row(L('mdPlanned'),p.iso?esc(nd(p.iso)||p.date):(secret(p)?A('سري · تُنفَّذ دون إشعار مسبق','Confidential · run without prior notice'):A('مستمر طوال العام','Ongoing all year')))+row(L('mdActual'),p.doneDate?esc(nd(p.doneDate)||p.doneDate):(!DEMO_TODAY?'—':p.st==='منجز'?esc(nd(p.iso)||A('ضمن فترة الحملة','During campaign')):p.st==='ملغي'?A('أُلغي النشاط','Activity cancelled'):p.st==='مؤجل'?A('بانتظار الموعد الجديد','Awaiting new date'):isOverdue(p,todayStr())?A('لم يُنفَّذ بعد (متأخر)','Not delivered yet (overdue)'):A('لم يُنفَّذ بعد','Not delivered yet')))+
+    row(L('mdAudience'),esc(aud(p)))+row(L('mdEvidence'),secret(p)?L('confidential'):(ev||(p.st==='ملغي'?A('لا يوجد، النشاط ملغي','None, activity cancelled'):p.st==='منجز'?A('أضف رابط الدليل في عمود «رابط المرجع»','Add the evidence link in the Reference link column'):A('يُرفق بعد التنفيذ','Attached after delivery'))))+row(L('mdNotes'),p.note?esc(p.note):(DEMO_TODAY?esc(demoNote(p)):'—'))+row(L('mdReq'),reqCell(p))+
     (SHEETURL&&ROLE==='admin'?`<a class="sheetb" href="${escR(SHEETURL)}" target="_blank" rel="noopener">${IC.ext}${L('openInSheet')}</a>`:'');
  $('#scrim').hidden=false}
 function closeDetail(){$('#scrim').hidden=true}

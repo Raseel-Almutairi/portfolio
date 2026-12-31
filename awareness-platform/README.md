@@ -30,16 +30,18 @@ I delivered the 2026 awareness plan (31 activities) in line with ECC and tracked
 
 ## The Excel file
 
-| Sheet | What it holds |
-|---|---|
-| Overview | Program indicators, document details and the file contents |
-| Annual Plan | 46 activities with quarter, month, date, channel, audience, owner, expected indicator, status, completion date, evidence, notes and ECC control |
-| 2026 Archive | The 31 activities delivered in 2026 |
-| ECC Alignment | Each control in 1-9 and 1-10, how the program meets it, the linked activities and the expected evidence |
-| Content Library | The 13 awareness channels: purpose, best use, size, indicator and owner |
-| Workshop Topics | Topics and objectives of the 4 specialized workshops, named as in the NCA guide |
-| Indicators | Impact indicators with targets and 2026 vs 2027 results |
-| Awareness Survey | 5 survey questions about past awareness |
+The blank template and the sample file have the same sheets. The sample is filled with my fictional 2026–2027 program so you can see how each sheet looks when it's complete.
+
+| Sheet | What it is for | In the sample |
+|---|---|---|
+| Overview | Program indicators (calculated), document details and the file contents | Nova Tech, 2027 |
+| Annual Plan | Your activities for the year: quarter, month, date, channel, audience, owner, expected indicator, status, completion date, evidence link, notes and ECC control | 46 activities |
+| Previous Year Archive | Last year's delivered activities, to compare and build on. In the sample it's called *2026 Archive* | 31 activities from 2026 |
+| ECC Alignment | Each control in 1-9 and 1-10, how the program meets it, the linked activities (counted automatically) and the evidence to keep | 13 of 13 covered |
+| Content Library | The 13 awareness channels: purpose, best use, size, indicator and owner | Ready to use |
+| Workshop Topics | Topics and objectives of the 4 specialized workshops, named as in the NCA guide | Ready to use |
+| Indicators | Impact indicators with targets, previous year vs current year | 2026 vs 2027 results |
+| Awareness Survey | 5 questions about past awareness, for the start and end of the year | Ready to use |
 
 The Excel file works on its own for tracking, with no code: status dropdowns, status colors and ECC coverage calculated by formulas.
 
@@ -93,7 +95,8 @@ Tip: use the Content Library sheet to choose the right channel. It gives the pur
 **4. Track during the year**
 
 - Change the **Status** from the dropdown: New → In progress → Completed. Use Postponed or Cancelled when needed. Each status gets its own color.
-- When an activity is completed, enter the **Completion date**, add the **Reference link** to the evidence (published content, attendance list, report) and write a short **Note**.
+- When an activity is completed, enter the **Completion date**, add the **Reference link** to the evidence and write a short **Note**.
+- **Keep an evidence folder.** Create one folder (Google Drive or SharePoint) with a subfolder for each quarter, and save in it the proof of each activity: the published content, a screenshot of the email or screen, the attendance list, the survey results or the review report. Paste the link of each file or subfolder in the *Reference link* column. This is what the auditor asks for under ECC.
 - An activity is **overdue** when its planned date has passed and it is not completed, postponed or cancelled. Check these first every week.
 
 **5. Check ECC coverage**
@@ -138,13 +141,22 @@ If you opened Apps Script from the sheet as above, the code finds the sheet by i
 - **Code:** after changing the code, go to **Deploy → Manage deployments → ✏️**, choose **New version** and click **Deploy**. The link stays the same.
 - Keep one active deployment and archive the old ones. An archived link stops working.
 
-**5. Make it yours**
+**5. Show the evidence**
+
+The platform shows an **Evidence** button next to an activity only when its *Reference link* cell has a link that starts with `https://`. So the evidence folder must be online:
+
+1. Create an evidence folder in Google Drive, with a subfolder for each quarter.
+2. Save the proof of each activity in it.
+3. Share the folder with the people who will open the platform: click **Share** and choose *Anyone in your organization with the link* (or specific people). If they can't open the folder, the button opens a page asking for access.
+4. Copy the link of each file or subfolder and paste it in the *Reference link* column of the activity.
+
+**6. Make it yours**
 
 The dashboard and activities come from the sheet. A few things are written in `Index.html`, so change them for your organization:
 
 | What | Where in `Index.html` |
 |---|---|
-| Today's date | `DEMO_TODAY` is set to 1 October 2027 for the demo. Set it to `''` to use the real date |
+| Today's date and demo content | `DEMO_TODAY` is set to 1 October 2027 for the demo, which also shows sample evidence and notes. Set it to `''` to use the real date: evidence then comes only from the *Reference link* column and notes only from the sheet |
 | Archive year and activities | `ARCDATA` and the year buttons |
 | Impact, Automation and About pages | The sections `id="impact"`, `id="automation"` and `id="about"` |
 | Name and links | The About page and the footer of the side menu |
@@ -157,6 +169,8 @@ The dashboard and activities come from the sheet. A few things are written in `I
 | Changes don't appear | You deployed without choosing **New version** |
 | Visitors are asked to sign in | Set *Who has access* to **Anyone** |
 | Some fields are empty | A sheet or column was renamed. Use the names in the template |
+| No Evidence button | The *Reference link* cell is empty or doesn't start with `https://` |
+| The Evidence button asks for access | Share the evidence folder with the viewers |
 
 > This is the display-only version. It reads the sheet and sends nothing. Automatic emails, Google Forms and triggers are in the full version, which is not published.
 
