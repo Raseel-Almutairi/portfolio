@@ -54,12 +54,23 @@ The Excel file works on its own for tracking, with no code: status dropdowns, st
 
 ## How to use it
 
-The blank template is ready to use in Excel or Google Sheets, with no code:
+There are two ways to use the template:
+
+**Option 1 · Excel only (no code)**
 
 1. Download the blank Excel template (English or Arabic).
 2. Open it in Excel or Google Sheets.
 3. Fill in the Annual Plan: activities, dates, channels, audiences and owners.
 4. Update the status of each activity from the dropdown as you go. Colors and ECC coverage update automatically.
+
+**Option 2 · Build the same platform (Google Apps Script)**
+
+The [`apps-script`](apps-script/) folder holds the platform code (display-only version: it only reads the sheet, with no email, Drive or Forms access). Edit the Excel freely: activities, dates, statuses and notes. Keep the sheet and column names so the platform can read them.
+
+1. Upload the Arabic Excel file (blank or sample) to Google Drive and open it with Google Sheets.
+2. Open Extensions → Apps Script, paste `Code.gs` and add an HTML file named `Index` with `Index.html`.
+3. In `Code.gs`, replace `PUT_YOUR_SHEET_ID_HERE` with the sheet ID from its link.
+4. Deploy → New deployment → Web app. Execute as: Me. Who has access: Anyone.
 
 ## Technologies
 
