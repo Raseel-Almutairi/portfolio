@@ -52,7 +52,18 @@ The Excel file works on its own for tracking, with no code: status dropdowns, st
 - Phishing campaigns stay confidential: no details and no design requests.
 - Access is by key: view for management, full control for the admin.
 
-## Apps Script
+## How to use it
+
+There are two ways to use the template:
+
+**Option 1 · Excel only (no code)**
+
+1. Download the blank Excel template (English or Arabic).
+2. Open it in Excel or Google Sheets.
+3. Fill in the Annual Plan: activities, dates, channels, audiences and owners.
+4. Update the status of each activity from the dropdown as you go. Colors and ECC coverage update automatically.
+
+**Option 2 · With the platform (Google Apps Script)**
 
 The [`apps-script`](apps-script/) folder holds the display-only version used for this portfolio. It only reads the sheet: no email, Drive or Forms access.
 
