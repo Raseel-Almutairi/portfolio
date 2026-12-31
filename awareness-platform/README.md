@@ -54,23 +54,111 @@ The Excel file works on its own for tracking, with no code: status dropdowns, st
 
 ## How to use it
 
-There are two ways to use the template:
+There are two ways. Pick the one that fits you.
 
-**Option 1 · Excel only (no code)**
+| | Option 1 · Excel only | Option 2 · The platform |
+|---|---|---|
+| What you need | Excel or Google Sheets | A Google account |
+| Code | None | Copy two files, no coding |
+| What you get | A full tracking file | The file plus a live dashboard to share |
+| Setup time | 5 minutes | About 15 minutes |
 
-1. Download the blank Excel template (English or Arabic).
-2. Open it in Excel or Google Sheets.
-3. Fill in the Annual Plan: activities, dates, channels, audiences and owners.
-4. Update the status of each activity from the dropdown as you go. Colors and ECC coverage update automatically.
+### Option 1 · Excel only (no code)
 
-**Option 2 · Build the same platform (Google Apps Script)**
+**1. Get the file**
 
-The [`apps-script`](apps-script/) folder holds the platform code (display-only version: it only reads the sheet, with no email, Drive or Forms access). Edit the Excel freely: activities, dates, statuses and notes. Keep the sheet and column names so the platform can read them.
+Download the [blank template](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_EN.xlsx) ([Arabic](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_AR.xlsx)). To see a filled example first, open the [sample file](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Sample_EN.xlsx).
 
-1. Upload the Arabic Excel file (blank or sample) to Google Drive and open it with Google Sheets.
-2. Open Extensions → Apps Script, paste `Code.gs` and add an HTML file named `Index` with `Index.html`.
-3. In `Code.gs`, replace `PUT_YOUR_SHEET_ID_HERE` with the sheet ID from its link.
-4. Deploy → New deployment → Web app. Execute as: Me. Who has access: Anyone.
+**2. Fill in the cover (Overview)**
+
+Replace the text in brackets: organization name, document number, classification, prepared by and approved by. The indicators at the top (activities, channels, workshops, ECC coverage) calculate themselves.
+
+**3. Build the plan (Annual Plan)**
+
+Add one row per activity:
+
+| Column | What to enter | Example |
+|---|---|---|
+| Quarter / Month | From the dropdown | Q1 · January |
+| Date | The planned date. For activities with no date, write *Ongoing all year*. For phishing campaigns, write *Confidential · no prior notice* | 19/01/2027 |
+| Title | The awareness topic | Managing passwords securely |
+| Awareness type | From the dropdown (13 channels) | Email newsletter |
+| Target audience · Owner | Who it is for and who delivers it | All employees · Cybersecurity |
+| Expected indicator | How you measure success | Open rate ≥ 60% |
+| Status | From the dropdown | New |
+| ECC control | The control the activity meets | 1-10-3-1 |
+
+Tip: use the Content Library sheet to choose the right channel. It gives the purpose, best use, size and indicator for each one.
+
+**4. Track during the year**
+
+- Change the **Status** from the dropdown: New → In progress → Completed. Use Postponed or Cancelled when needed. Each status gets its own color.
+- When an activity is completed, enter the **Completion date**, add the **Reference link** to the evidence (published content, attendance list, report) and write a short **Note**.
+- An activity is **overdue** when its planned date has passed and it is not completed, postponed or cancelled. Check these first every week.
+
+**5. Check ECC coverage**
+
+The ECC Alignment sheet counts the activities linked to each control from the *ECC control* column. A control shows **Covered** as soon as one activity is linked to it, and a dash until then. The *Expected outputs* column tells you which evidence to keep for the audit.
+
+**6. Measure impact**
+
+- Send the **Awareness Survey** (5 questions) at the start and end of the year.
+- Record the results in the **Indicators** sheet: previous year vs current year.
+- At year end, copy the delivered activities to the **Previous Year Archive** sheet so you can compare and build on them next year.
+
+### Option 2 · Build the same platform (Google Apps Script)
+
+The platform reads the Arabic Excel file. Edit the file freely (activities, dates, statuses and notes), but keep the sheet names and column titles as they are so the platform can read them.
+
+**1. Prepare the sheet**
+
+1. Download the Arabic file ([blank](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_AR.xlsx) or [sample](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Sample_AR.xlsx)).
+2. Upload it to Google Drive, right-click it and choose **Open with → Google Sheets**.
+3. Choose **File → Save as Google Sheets**. The platform cannot read the .xlsx file itself.
+
+**2. Add the code**
+
+1. In the Google Sheet, open **Extensions → Apps Script**.
+2. Delete everything in `Code.gs` and paste the content of [`apps-script/Code.gs`](apps-script/Code.gs).
+3. Click **+ → HTML**, name the file `Index` and paste the content of [`apps-script/Index.html`](apps-script/Index.html).
+4. Press **Ctrl + S**.
+
+If you opened Apps Script from the sheet as above, the code finds the sheet by itself. If you created a separate project, replace `PUT_YOUR_SHEET_ID_HERE` in `Code.gs` with the sheet ID: the part of its link between `/d/` and `/edit`.
+
+**3. Publish it**
+
+1. Click **Deploy → New deployment**, click ⚙️ and choose **Web app**.
+2. Execute as: **Me**. Who has access: **Anyone** (visitors open it without signing in), or **Anyone with a Google account**.
+3. Click **Deploy**, approve the permission (it only reads your spreadsheets) and copy the web app link that ends with `/exec`.
+4. Open the link in a private window to check that it works without signing in.
+
+**4. Update it**
+
+- **Data:** any change in the sheet appears after you press **Refresh** in the platform. No redeploy needed.
+- **Code:** after changing the code, go to **Deploy → Manage deployments → ✏️**, choose **New version** and click **Deploy**. The link stays the same.
+- Keep one active deployment and archive the old ones. An archived link stops working.
+
+**5. Make it yours**
+
+The dashboard and activities come from the sheet. A few things are written in `Index.html`, so change them for your organization:
+
+| What | Where in `Index.html` |
+|---|---|
+| Today's date | `DEMO_TODAY` is set to 1 October 2027 for the demo. Set it to `''` to use the real date |
+| Archive year and activities | `ARCDATA` and the year buttons |
+| Impact, Automation and About pages | The sections `id="impact"`, `id="automation"` and `id="about"` |
+| Name and links | The About page and the footer of the side menu |
+
+**Common problems**
+
+| Problem | Fix |
+|---|---|
+| The page stays empty or shows an error | The code can't reach the sheet. Open Apps Script from the sheet itself, or set `SHEET_ID` |
+| Changes don't appear | You deployed without choosing **New version** |
+| Visitors are asked to sign in | Set *Who has access* to **Anyone** |
+| Some fields are empty | A sheet or column was renamed. Use the names in the template |
+
+> This is the display-only version. It reads the sheet and sends nothing. Automatic emails, Google Forms and triggers are in the full version, which is not published.
 
 ## Technologies
 
