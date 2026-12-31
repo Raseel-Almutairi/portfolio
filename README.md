@@ -10,7 +10,7 @@ A collection of my work in cybersecurity governance, risk and compliance. All da
 
 ## 1. Cybersecurity Awareness Program Platform (new)
 
-An annual awareness program aligned with NCA ECC 1-9 and 1-10 (46 activities, 13 channels, 4 specialized workshops), run from Google Sheets and tracked in a bilingual Google Apps Script platform: progress and overdue items, evidence, 2026 vs 2027 impact indicators, and automated design requests and surveys.
+A platform to plan and track an annual cybersecurity awareness program, aligned with NCA ECC 1-9 and 1-10. Built on Google Apps Script, with an Excel template that also works on its own.
 <img src="awareness-platform/screenshot.png" alt="Cybersecurity awareness program platform">
 
 - [Open the platform](https://script.google.com/macros/s/AKfycby3lLdRTb29v6zFnUgfbYE7cDZ3LTwllojizCbyyhN3W9yUTNHNDWLeX6JfvQvmTbQklg/exec) · built on Google Apps Script · [Details](awareness-platform/)
@@ -55,7 +55,7 @@ A compliance tracker for 8 sets of NCA (National Cybersecurity Authority) contro
 
 ### 1. منصة برنامج التوعية بالأمن السيبراني (جديد)
 
-برنامج توعية سنوي متوافق مع ضوابط ECC 1-9 و1-10 (46 نشاطًا عبر 13 قناة و4 ورش متخصصة)، يُدار من Google Sheets ويُتابَع في منصة Google Apps Script بالعربي والإنجليزي: نسبة الإنجاز والمتأخر، والأدلة، ومؤشرات الأثر بين 2026 و2027، وطلبات التصميم والاستبيانات التلقائية.
+منصة لتخطيط برنامج التوعية السنوي بالأمن السيبراني ومتابعته، متوافقة مع ضوابط ECC 1-9 و1-10. مبنية على Google Apps Script، ومعها قالب Excel يعمل وحده أيضًا.
 
 - [عرض المنصة](https://script.google.com/macros/s/AKfycby3lLdRTb29v6zFnUgfbYE7cDZ3LTwllojizCbyyhN3W9yUTNHNDWLeX6JfvQvmTbQklg/exec) · مبنية على Google Apps Script · [التفاصيل](awareness-platform/README_AR.md)
 - **قالب Excel:** [عربي](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_AR.xlsx) · [إنجليزي](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_EN.xlsx)
