@@ -18,6 +18,7 @@ A platform I designed and built to plan and track an annual cybersecurity awaren
 - Tracks every activity with its status, date, owner and evidence.
 - Shows ECC coverage: which controls each activity meets.
 - Compares impact indicators between years.
+- Prepares monthly publishing and workshop requests by email, and builds the awareness survey in Google Forms.
 
 ## How to use the template
 
@@ -38,6 +39,16 @@ The template is one file in two languages, Arabic and English, with the same con
 4. Add the code from the [`apps-script`](apps-script/) folder under Extensions → Apps Script.
 5. Click **Deploy** → **New deployment** → **Web app**, and copy the link.
 
+**To turn on the emails and the survey**
+
+1. Reopen the sheet. A new **منصة التوعية** (awareness platform) menu appears.
+2. Choose **تجهيز التنبيهات (مرة وحدة)** (set up alerts, once) and approve the permissions (Gmail, Google Forms and Drive). An alert settings sheet is created.
+3. Fill in the settings: the Internal Communications email, the Training department email, and the sending method (**draft** to review, or **direct send**).
+4. Write each item's text in the **Ready content** column of the Annual Plan. It is sent as is for design.
+5. To build the survey, choose **إنشاء نموذج استبيان قياس الأثر** (create the survey form). It uses the questions in the Awareness Survey sheet.
+
+From then on, the publishing request is prepared five days before each month starts, the workshop request fourteen days before the workshop, and the **Published** button in the email sets the activity to Completed. To check the look first, choose **معاينة طلب الشهر القادم** (preview next month's request), and the preview comes to your own email.
+
 **To show evidence in the platform**
 
 The platform shows an **Evidence** button next to an activity only when it has a link, so set up an evidence folder:
@@ -51,6 +62,6 @@ Example: the link in the sheet, then the **Evidence** button in the activity lis
 
 <img src="evidence-example.png" alt="Example of evidence shown in the platform">
 
-> The published code is the display version: it shows the dashboard, activities and evidence. Emailed design requests, the automatic Google Forms survey and daily alerts are in the full version, which is not published. You can use the questions in the Awareness Survey sheet to build the survey manually.
+> The code in the `apps-script` folder is the full version itself. Sending is disabled in the demo link above, because its data is fictional.
 
 > All data is fictional. This is a personal initiative and does not replace the NCA's own assessments.

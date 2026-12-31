@@ -266,6 +266,7 @@ td.tt{font-weight:600}
 .side-foot a{color:var(--teal);text-decoration:none}
 html[lang=en] .upcard{direction:ltr}html[lang=en] .ar{display:none}html:not([lang=en]) .en{display:none}
 .en .fstep:before{left:auto;right:14px}.en .imp .row b{text-align:right}
+.mblock2{border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}.mbh{background:#0f2a43;color:#fff;padding:10px 14px;font-weight:700;font-size:13.5px}.mbb{padding:12px 14px}.mbt{font-size:13px;line-height:1.85;background:var(--tealdim);border-radius:8px;padding:10px 12px;margin:0 0 10px}.mbm{font-size:12px;color:var(--mu);margin-bottom:10px}.donebtn{display:inline-block;background:#16a34a;color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;font-size:12.5px}.mnote{font-size:12px;color:var(--mu);margin:10px 0}
 .note{font-size:12px;color:var(--mu);margin-top:14px}
 .tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px}
 </style>
@@ -350,92 +351,74 @@ html[lang=en] .upcard{direction:ltr}html[lang=en] .ar{display:none}html:not([lan
 
 <section id="automation" class="view" hidden>
 <div class="ar">
- <div class="page-h"><h2>كيف تعمل الأتمتة</h2><p>المنصة تقرأ الخطة من Google Sheets وتتولّى المتابعة والطلبات تلقائيًا</p></div>
+ <div class="page-h"><h2>كيف تعمل الأتمتة</h2><p>المنصة تقرأ الخطة من Google Sheets، وتجهّز الطلبات وتتابعها تلقائيًا</p></div>
  <div class="flow">
-  <div class="fstep"><b>تحديث الخطة</b><p>يُحدَّث النشاط وحالته في Google Sheets، والمنصة تعكس التعديل فورًا.</p></div>
-  <div class="fstep"><b>فحص يومي</b><p>مشغّل زمني يفحص الأنشطة القادمة كل صباح.</p></div>
-  <div class="fstep"><b>طلب تصميم تلقائي</b><p>قبل الموعد بسبعة أيام يُرسل إلى التواصل الداخلي المحتوى التوعوي جاهزًا مع مواصفات التصميم وموعد التسليم.</p></div>
-  <div class="fstep"><b>توثيق الطلب</b><p>يُسجَّل الطلب في سجل الطلبات حتى لا يتكرر الإرسال.</p></div>
-  <div class="fstep"><b>المتابعة والأدلة</b><p>بعد التنفيذ تُحدَّث الحالة ويُرفق الدليل، وتتحدّث المؤشرات تلقائيًا.</p></div>
+  <div class="fstep"><b>تعبئة الخطة</b><p>تُكتب الأنشطة في «الخطة السنوية»، ومعها نص كل توعية في عمود «المحتوى الجاهز».</p></div>
+  <div class="fstep"><b>فحص يومي</b><p>كل صباح يفحص مشغّل زمني الأنشطة القادمة.</p></div>
+  <div class="fstep"><b>طلب النشر الشهري</b><p>قبل بداية كل شهر بخمسة أيام يُجهَّز طلب واحد للتواصل الداخلي بكل توعيات الشهر ومحتواها الجاهز.</p></div>
+  <div class="fstep"><b>طلب تجهيز الورش</b><p>قبل كل ورشة بأربعة عشر يومًا يُرسل طلب لقسم التدريب مع محاورها وأهدافها.</p></div>
+  <div class="fstep"><b>تأكيد بضغطة</b><p>زر «تم النشر» في الإيميل يحدّث حالة النشاط إلى «مكتمل» وتاريخ إنجازه، فتتحدّث المنصة.</p></div>
  </div>
- <div class="sec-h" style="margin-top:22px"><b>نموذج طلب التصميم المُرسل تلقائيًا</b><span>المحتوى جاهز من فريق الأمن السيبراني، والتواصل الداخلي يصمّمه فقط</span></div>
+ <div class="sec-h" style="margin-top:22px"><b>نموذج طلب النشر الشهري</b><span>المحتوى جاهز من فريق الأمن السيبراني، والتواصل الداخلي يصمّمه فقط</span></div>
  <div class="mail">
-  <div class="mh"><b>إلى:</b> التواصل الداخلي – Nova Tech<br><b>الموضوع:</b> طلب تصميم نشرة بريدية توعوية – موعد النشر 19 يناير 2027</div>
-  <div class="mb">السلام عليكم،<br>نأمل تصميم النشرة التوعوية التالية. <b>المحتوى جاهز ومعتمد</b>، والمطلوب تصميمه فقط دون تعديل النص.
-   <div class="copy"><div class="ck">القناة</div><div class="cv">نشرة بريدية لجميع الموظفين</div><div class="ck">موعد النشر</div><div class="cv">19 يناير 2027</div><div class="ck">موعد تسليم التصميم</div><div class="cv">15 يناير 2027</div><div class="ck">المقاس</div><div class="cv">عرض 600 بكسل (قالب البريد الداخلي)</div></div>
-   <div class="copy">
-    <div class="ck">العنوان الرئيسي</div><div class="cv"><b>إرشادات إنشاء كلمات المرور الآمنة وحمايتها</b></div>
-    <div class="ck">النص التمهيدي</div><div class="cv">تُعدّ كلمة المرور خط الحماية الأول للحسابات والأنظمة، ويسهم الالتزام بالإرشادات التالية في حماية بياناتك وبيانات الجهة من الوصول غير المصرّح به.</div>
-    <div class="ck">النصائح</div><div class="cv"><ul>
-     <li>استخدم كلمة مرور لا تقل عن 12 خانة تجمع الحروف والأرقام والرموز.</li>
-     <li>لا تكرّر كلمة المرور نفسها في أكثر من حساب.</li>
-     <li>فعّل التحقق الثنائي متى ما كان متاحًا.</li>
-     <li>لا تشارك كلمة مرورك مع أي شخص، حتى فريق الدعم الفني.</li></ul></div>
-    <div class="ck">الخاتمة</div><div class="cv">في حال الاشتباه في أي نشاط غير معتاد على حسابك، يُرجى التواصل مع فريق الأمن السيبراني عبر security@novatech.example</div>
-    <div class="ck">ملاحظات التصميم</div><div class="cv">الالتزام بهوية الجهة، وإبراز النصائح الأربع بأيقونات، وإضافة شعار برنامج التوعية.</div>
-   </div>
-   شاكرين تعاونكم،<br>فريق الأمن السيبراني</div>
+  <div class="mh"><b>إلى:</b> التواصل الداخلي – Nova Tech<br><b>الموضوع:</b> طلب تصميم ونشر : التوعيات الأمنية لشهر يناير 2027</div>
+  <div class="mb">الزملاء في فريق التواصل،<br>تحية طيبة وبعد،<br>فيما يلي التوعيات الأمنية الخاصة بشهر يناير بعناوينها ومحتواها، ونأمل التكرم بتصميمها ونشرها وفق المواعيد الموضّحة أدناه:
+   <div class="mblock2"><div class="mbh">توعية أمنية | إدارة كلمات المرور بأمان</div><div class="mbb"><div class="mbt">تُعدّ كلمة المرور خط الحماية الأول للحسابات والأنظمة. استخدم كلمة مرور لا تقل عن 12 خانة تجمع الحروف والأرقام والرموز، ولا تكرّرها بين الحسابات، وفعّل التحقق الثنائي متى ما كان متاحًا.</div><div class="mbm">تاريخ النشر: <b>19 يناير 2027</b> · وسيلة النشر: <b>البريد الإلكتروني</b></div><span class="donebtn">✓ تم النشر</span></div></div>
+   <div class="mblock2"><div class="mbh">توعية أمنية | قفل الشاشة عند مغادرة المكتب</div><div class="mbb"><div class="mbt">قد تصل المعلومات المكشوفة إلى غير المخوّلين. أقفل شاشتك (Win + L) عند مغادرة المكتب ولو لفترة قصيرة.</div><div class="mbm">تاريخ النشر: <b>26 يناير 2027</b> · وسيلة النشر: <b>فيديو قصير</b></div><span class="donebtn">✓ تم النشر</span></div></div>
+   <p class="mnote">بعد نشر كل توعية، الضغط على «✓ تم النشر» المقابلة لها يحدّث حالتها في منصة التوعية تلقائيًا إلى «مكتمل».</p>
+   شاكرين لكم تعاونكم،<br>فريق الأمن السيبراني</div>
  </div>
  <div class="sec-h" style="margin-top:22px"><b>نموذج الاستبيان المُنشأ تلقائيًا في Google Forms</b><span>يُبنى بضغطة زر من ورقة «استبيان الوعي» في الشيت</span></div>
  <div class="gform">
-  <div class="gfh"><div class="gfbar"></div><h4>استبيان قياس الوعي بالأمن السيبراني</h4><p>نسعد بمشاركتك في هذا الاستبيان القصير لقياس مستوى الوعي بالأمن السيبراني وتطوير محتوى برنامج التوعية. المشاركة لا تستغرق أكثر من دقيقتين، والإجابات سرّية.</p><div class="gfreq">* إجابة مطلوبة</div></div>
+  <div class="gfh"><div class="gfbar"></div><h4>استبيان قياس الوعي بالأمن السيبراني</h4><p>يهدف هذا الاستبيان القصير إلى قياس مستوى الوعي بالأمن السيبراني وتطوير برنامج التوعية. الإجابات سرية ولا تتطلب ذكر الاسم.</p><div class="gfreq">* إجابة مطلوبة</div></div>
   <div class="fq"><div class="fqt">1. ما مدى اطلاعك على النشرات الأمنية التي تصلك؟ <span class="req">*</span></div><label class="fo"><span class="rad"></span>دائمًا</label><label class="fo"><span class="rad"></span>غالبًا</label><label class="fo"><span class="rad"></span>أحيانًا</label><label class="fo"><span class="rad"></span>نادرًا</label></div><div class="fq"><div class="fqt">2. عند استلام رسالة مشبوهة، هل تعرف الجهة المختصة بالإبلاغ؟ <span class="req">*</span></div><label class="fo"><span class="rad"></span>نعم، وأعرف آلية الإبلاغ</label><label class="fo"><span class="rad"></span>لست متأكدًا</label><label class="fo"><span class="rad"></span>لا</label></div><div class="fq"><div class="fqt">3. ما نوع المحتوى التوعوي الأكثر فائدة لك؟ <span class="req">*</span></div><label class="fo"><span class="rad"></span>فيديو قصير</label><label class="fo"><span class="rad"></span>إنفوجرافيك</label><label class="fo"><span class="rad"></span>نشرة بريدية</label><label class="fo"><span class="rad"></span>مسابقة</label><label class="fo"><span class="rad"></span>ورشة</label></div><div class="fq"><div class="fqt">4. أستطيع حماية بيانات العمل من محاولات الاختراق. <span class="req">*</span></div><label class="fo"><span class="rad"></span>موافق بشدة</label><label class="fo"><span class="rad"></span>موافق</label><label class="fo"><span class="rad"></span>محايد</label><label class="fo"><span class="rad"></span>غير موافق</label><label class="fo"><span class="rad"></span>غير موافق بشدة</label></div><div class="fq"><div class="fqt">5. ما الموضوع الذي ترغب في التوعية به مستقبلًا؟ <span class="req">*</span></div><label class="fo"><span class="rad"></span>الرسائل الاحتيالية</label><label class="fo"><span class="rad"></span>برامج الفدية</label><label class="fo"><span class="rad"></span>الأجهزة المحمولة</label><label class="fo"><span class="rad"></span>الذكاء الاصطناعي</label><label class="fo"><span class="rad"></span>وسائل التواصل الاجتماعي</label><label class="fo"><span class="rad"></span>أخرى</label></div>
   <div class="gfsub"><span>إرسال</span></div>
  </div>
- <div class="sec-h" style="margin-top:22px"><b>مميزات النسخة الكاملة</b></div>
+ <div class="sec-h" style="margin-top:22px"><b>مميزات أخرى</b></div>
  <div class="feat">
-  <div><b>استبيان تلقائي</b>يُبنى استبيان قياس الوعي في Google Forms مباشرة من أسئلة الشيت، كما في النموذج أعلاه.</div>
+  <div><b>مسودة أو إرسال مباشر</b>الطلبات تُجهَّز كمسودات في Gmail للمراجعة، أو تُرسل مباشرة، حسب الإعدادات.</div>
+  <div><b>سجل الطلبات</b>كل طلب يُسجَّل في ورقة «سجل طلبات التصميم» حتى لا يتكرر الإرسال.</div>
   <div><b>سرّية حملات التصيّد</b>تُخفى تفاصيل الحملات ولا تُرسل لها طلبات تصميم.</div>
-  <div><b>صلاحيات بالرمز</b>عرض للإدارة، وتحكّم كامل للمشرف، وقفل لغير المصرّح لهم.</div>
-  <div><b>اختيار القنوات</b>تحديد أنواع التوعية التي تُرسل لها الطلبات من شيت الإعدادات.</div>
-  <div><b>تحديث لحظي</b>أي تعديل في الشيت يظهر في المنصة دون إعادة نشر.</div>
-  <div><b>ثنائية اللغة</b>واجهة عربية وإنجليزية مع وضع ليلي ونهاري.</div>
+  <div><b>إرفاق الملفات</b>ملفات Drive في عمود «رابط المرجع» تُرفق بطلب النشر تلقائيًا.</div>
+  <div><b>معاينة قبل الإرسال</b>من قائمة «منصة التوعية» في الشيت تصلك معاينة الطلب على إيميلك أولًا.</div>
+  <div><b>ثنائية اللغة</b>تعمل مع القالب العربي أو الإنجليزي، وتعرض المنصة بالعربي والإنجليزي.</div>
  </div>
- <div class="note">* الإرسال الفعلي معطّل في نسخة العرض حفاظًا على الخصوصية.</div>
+ <div class="note">* في نسخة العرض هذه الإرسال معطّل، والأمثلة أعلاه توضيحية. الكود الكامل منشور في GitHub.</div>
 </div>
 <div class="en" dir="ltr">
- <div class="page-h"><h2>How the automation works</h2><p>The platform reads the plan from Google Sheets and handles follow-up and requests automatically</p></div>
+ <div class="page-h"><h2>How the automation works</h2><p>The platform reads the plan from Google Sheets, then prepares and tracks the requests automatically</p></div>
  <div class="flow">
-  <div class="fstep"><b>Plan update</b><p>The activity and its status are updated in Google Sheets, and the platform reflects the change instantly.</p></div>
-  <div class="fstep"><b>Daily check</b><p>A time-based trigger checks upcoming activities every morning.</p></div>
-  <div class="fstep"><b>Automatic design request</b><p>Seven days before the date, the ready awareness content is sent to Internal Communications with design specifications and a delivery date.</p></div>
-  <div class="fstep"><b>Request logging</b><p>The request is recorded in the request log so it is never sent twice.</p></div>
-  <div class="fstep"><b>Follow-up and evidence</b><p>After delivery, the status is updated, evidence is attached and indicators refresh automatically.</p></div>
+  <div class="fstep"><b>Fill in the plan</b><p>Activities go in the Annual Plan, with each item's text in the Ready content column.</p></div>
+  <div class="fstep"><b>Daily check</b><p>Every morning a time-based trigger checks upcoming activities.</p></div>
+  <div class="fstep"><b>Monthly publishing request</b><p>Five days before each month starts, one request goes to Internal Communications with all that month's items and their ready content.</p></div>
+  <div class="fstep"><b>Workshop requests</b><p>Fourteen days before each workshop, a request goes to the Training department with its topics and objectives.</p></div>
+  <div class="fstep"><b>One-click confirmation</b><p>The “Published” button in the email sets the activity to Completed with its date, and the platform updates.</p></div>
  </div>
- <div class="sec-h" style="margin-top:22px"><b>Sample automatic design request</b><span>Content is prepared by the cybersecurity team; Internal Communications only designs it</span></div>
+ <div class="sec-h" style="margin-top:22px"><b>Sample monthly publishing request</b><span>Content is prepared by the cybersecurity team; Internal Communications only designs it</span></div>
  <div class="mail">
-  <div class="mh"><b>To:</b> Internal Communications – Nova Tech<br><b>Subject:</b> Design request: awareness newsletter – publishing date 19 January 2027</div>
-  <div class="mb">Hello,<br>Please design the following awareness newsletter. <b>The content is final and approved</b>; only the design is needed, without changing the text.
-   <div class="copy"><div class="ck">Channel</div><div class="cv">Email newsletter to all employees</div><div class="ck">Publishing date</div><div class="cv">19 January 2027</div><div class="ck">Design delivery date</div><div class="cv">15 January 2027</div><div class="ck">Size</div><div class="cv">600 px wide (internal email template)</div></div>
-   <div class="copy">
-    <div class="ck">Headline</div><div class="cv"><b>Guidelines for creating and protecting secure passwords</b></div>
-    <div class="ck">Introduction</div><div class="cv">A password is the first line of protection for accounts and systems. Following these guidelines helps protect your data and the organization’s data from unauthorized access.</div>
-    <div class="ck">Tips</div><div class="cv"><ul>
-     <li>Use a password of at least 12 characters combining letters, numbers and symbols.</li>
-     <li>Do not reuse the same password across accounts.</li>
-     <li>Enable two-factor authentication wherever available.</li>
-     <li>Never share your password with anyone, including IT support.</li></ul></div>
-    <div class="ck">Closing</div><div class="cv">If you notice any unusual activity on your account, please contact the cybersecurity team at security@novatech.example</div>
-    <div class="ck">Design notes</div><div class="cv">Follow the brand identity, highlight the four tips with icons and add the awareness program logo.</div>
-   </div>
+  <div class="mh"><b>To:</b> Internal Communications – Nova Tech<br><b>Subject:</b> Design and publishing request: security awareness for January 2027</div>
+  <div class="mb">Dear Internal Communications team,<br>Below are January's security awareness items with their titles and content. Please design and publish them on the dates shown:
+   <div class="mblock2"><div class="mbh">Security awareness | Managing passwords securely</div><div class="mbb"><div class="mbt">A password is the first line of protection for accounts and systems. Use at least 12 characters combining letters, numbers and symbols, never reuse it across accounts, and enable two-factor authentication wherever available.</div><div class="mbm">Publishing date: <b>19 January 2027</b> · Channel: <b>Email</b></div><span class="donebtn">✓ Published</span></div></div>
+   <div class="mblock2"><div class="mbh">Security awareness | Lock your screen when you leave your desk</div><div class="mbb"><div class="mbt">Unattended information can reach the wrong people. Lock your screen (Win + L) whenever you leave your desk, even briefly.</div><div class="mbm">Publishing date: <b>26 January 2027</b> · Channel: <b>Short video</b></div><span class="donebtn">✓ Published</span></div></div>
+   <p class="mnote">After publishing each item, clicking its “✓ Published” button sets it to Completed in the awareness platform.</p>
    Thank you for your cooperation,<br>Cybersecurity Team</div>
  </div>
  <div class="sec-h" style="margin-top:22px"><b>Survey generated automatically in Google Forms</b><span>Built in one click from the “Awareness survey” sheet</span></div>
  <div class="gform">
-  <div class="gfh"><div class="gfbar"></div><h4>Cybersecurity Awareness Survey</h4><p>Thank you for taking part in this short survey, which measures cybersecurity awareness and helps improve the awareness program. It takes no more than two minutes, and answers are confidential.</p><div class="gfreq">* Required</div></div>
+  <div class="gfh"><div class="gfbar"></div><h4>Cybersecurity Awareness Survey</h4><p>This short survey measures cybersecurity awareness and helps improve the awareness program. Answers are confidential.</p><div class="gfreq">* Required</div></div>
   <div class="fq"><div class="fqt">1. How often do you read the security newsletters you receive? <span class="req">*</span></div><label class="fo"><span class="rad"></span>Always</label><label class="fo"><span class="rad"></span>Often</label><label class="fo"><span class="rad"></span>Sometimes</label><label class="fo"><span class="rad"></span>Rarely</label></div><div class="fq"><div class="fqt">2. When you receive a suspicious email, do you know who to report it to? <span class="req">*</span></div><label class="fo"><span class="rad"></span>Yes, and I know how to report it</label><label class="fo"><span class="rad"></span>Not sure</label><label class="fo"><span class="rad"></span>No</label></div><div class="fq"><div class="fqt">3. Which type of awareness content is most useful to you? <span class="req">*</span></div><label class="fo"><span class="rad"></span>Short video</label><label class="fo"><span class="rad"></span>Infographic</label><label class="fo"><span class="rad"></span>Email newsletter</label><label class="fo"><span class="rad"></span>Competition</label><label class="fo"><span class="rad"></span>Workshop</label></div><div class="fq"><div class="fqt">4. I can protect work data from intrusion attempts. <span class="req">*</span></div><label class="fo"><span class="rad"></span>Strongly agree</label><label class="fo"><span class="rad"></span>Agree</label><label class="fo"><span class="rad"></span>Neutral</label><label class="fo"><span class="rad"></span>Disagree</label><label class="fo"><span class="rad"></span>Strongly disagree</label></div><div class="fq"><div class="fqt">5. Which topic would you like future awareness to cover? <span class="req">*</span></div><label class="fo"><span class="rad"></span>Fraudulent messages</label><label class="fo"><span class="rad"></span>Ransomware</label><label class="fo"><span class="rad"></span>Mobile devices</label><label class="fo"><span class="rad"></span>Artificial intelligence</label><label class="fo"><span class="rad"></span>Social media</label><label class="fo"><span class="rad"></span>Other</label></div>
   <div class="gfsub"><span>Submit</span></div>
  </div>
- <div class="sec-h" style="margin-top:22px"><b>Full version features</b></div>
+ <div class="sec-h" style="margin-top:22px"><b>More features</b></div>
  <div class="feat">
-  <div><b>Automatic survey</b>The awareness survey is built in Google Forms directly from the sheet questions, as shown above.</div>
+  <div><b>Draft or direct send</b>Requests are prepared as Gmail drafts to review, or sent directly, depending on the settings.</div>
+  <div><b>Request log</b>Each request is logged in the request log sheet so it is never sent twice.</div>
   <div><b>Phishing campaign confidentiality</b>Campaign details are hidden and no design requests are sent for them.</div>
-  <div><b>Key-based access</b>View for management, full control for the admin, locked for unauthorized users.</div>
-  <div><b>Channel selection</b>Choose which awareness types trigger requests from the settings sheet.</div>
-  <div><b>Live updates</b>Any change in the sheet appears in the platform without redeploying.</div>
-  <div><b>Bilingual</b>Arabic and English interface with dark and light modes.</div>
+  <div><b>File attachments</b>Drive files in the Reference link column are attached to the request automatically.</div>
+  <div><b>Preview before sending</b>From the sheet's awareness menu, a preview of the request comes to your own email first.</div>
+  <div><b>Bilingual</b>Works with the Arabic or English template, and the platform shows Arabic and English.</div>
  </div>
- <div class="note">* Actual sending is disabled in the demo version to protect privacy.</div>
+ <div class="note">* Sending is disabled in this demo, and the examples above are illustrative. The full code is published on GitHub.</div>
 </div>
 </section>
 
@@ -576,7 +559,7 @@ const nd=i=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(i||'');return m?(+m[3])+' '+
 // للاستخدام الفعلي: اجعلها '' فتُحسب المتأخرة والقادمة على تاريخ اليوم، وتظهر الأدلة من عمود «رابط المرجع» فقط.
 // Demo: a fixed date inside the plan year that also turns on sample evidence and notes.
 // Real use: set it to '' to use today's date and show evidence only from the Reference link column.
-const DEMO_TODAY='2027-10-01';
+const DEMO_TODAY='';
 const nowD=()=>DEMO_TODAY?new Date(DEMO_TODAY+'T12:00:00'):new Date();
 const todayStr=()=>{const n=nowD();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
 const byIso=(a,b)=>(a.iso||'9')<(b.iso||'9')?-1:1;
