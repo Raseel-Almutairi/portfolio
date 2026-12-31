@@ -11,6 +11,7 @@ I delivered the 2026 awareness plan (31 activities) in line with ECC and tracked
 ## Open
 
 - **[Open the web view](https://raseel-almutairi.github.io/portfolio/awareness-platform/)** · sample data, read-only, Arabic and English
+- **[Open the live Google Apps Script version](https://script.google.com/macros/s/AKfycby3lLdRTb29v6zFnUgfbYE7cDZ3LTwllojizCbyyhN3W9yUTNHNDWLeX6JfvQvmTbQklg/exec)** · the same platform running on Google Sheets
 
 ## Download
 
