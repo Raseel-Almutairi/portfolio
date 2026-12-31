@@ -21,6 +21,8 @@ A platform I designed and built to plan and track an annual cybersecurity awaren
 
 ## How to use the template
 
+The template is one file in two languages, Arabic and English, with the same content. Pick the one you prefer.
+
 **In Excel (no code)**
 
 1. Download the template and fill in the **Annual Plan** sheet.
@@ -29,8 +31,10 @@ A platform I designed and built to plan and track an annual cybersecurity awaren
 
 **With the platform (optional)**
 
-1. Open the Arabic template in Google Sheets.
-2. Add the code from the [`apps-script`](apps-script/) folder under Extensions → Apps Script.
-3. Deploy it as a web app.
+1. Download the **Arabic template** (the platform reads the Arabic version only).
+2. Upload it to Google Drive, right-click it → **Open with** → **Google Sheets**.
+3. Choose **File** → **Save as Google Sheets**.
+4. Add the code from the [`apps-script`](apps-script/) folder under Extensions → Apps Script.
+5. Click **Deploy** → **New deployment** → **Web app**, and copy the link.
 
 > All data is fictional. This is a personal initiative and does not replace the NCA's own assessments.
