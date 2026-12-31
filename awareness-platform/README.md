@@ -41,7 +41,8 @@ I delivered the 2026 awareness plan (31 activities) in line with ECC and tracked
 | Workshop Topics | Topics and objectives of the 4 specialized workshops, named as in the NCA guide |
 | Indicators | Impact indicators with targets and 2026 vs 2027 results |
 | Awareness Survey | 5 survey questions about past awareness |
-| Alert Settings | Settings used by the Apps Script platform |
+
+The Excel file works on its own for tracking, with no code: status dropdowns, status colors and ECC coverage calculated by formulas.
 
 ## Automation (full version)
 
