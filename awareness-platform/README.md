@@ -41,7 +41,7 @@ I delivered the 2026 awareness plan (31 activities) in line with ECC and tracked
 | Indicators | Impact indicators with targets and 2026 vs 2027 results |
 | Awareness Survey | 5 survey questions about past awareness |
 
-The Excel file works on its own for tracking, with no code: status dropdowns, status colors and ECC coverage calculated by formulas.
+The blank Excel template works on its own for tracking, with no code: status dropdowns, status colors and ECC coverage calculated by formulas. The platform code is not published.
 
 ## Automation (full version)
 
@@ -51,15 +51,6 @@ The Excel file works on its own for tracking, with no code: status dropdowns, st
 - The awareness survey is built in Google Forms from the survey sheet in one click.
 - Phishing campaigns stay confidential: no details and no design requests.
 - Access is by key: view for management, full control for the admin.
-
-## Apps Script
-
-The [`apps-script`](apps-script/) folder holds the display-only version used for this portfolio. It only reads the sheet: no email, Drive or Forms access.
-
-1. Upload the Arabic sample file to Google Drive and open it with Google Sheets.
-2. Open Extensions → Apps Script, paste `Code.gs` and add an HTML file named `Index` with `Index.html`.
-3. In `Code.gs`, replace `PUT_YOUR_SHEET_ID_HERE` with the sheet ID from its link.
-4. Deploy → New deployment → Web app. Execute as: Me. Who has access: Anyone.
 
 ## Technologies
 
