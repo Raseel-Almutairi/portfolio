@@ -35,6 +35,7 @@ The blank template and the sample file have the same sheets. The sample is fille
 | Sheet | What it is for | In the sample |
 |---|---|---|
 | Overview | Program indicators (calculated), document details and the file contents | Nova Tech, 2027 |
+| Tracking Dashboard | Completion rate, overdue and upcoming activities, status breakdown, progress by quarter and by channel, and ECC coverage. All formulas, nothing to type | 59% complete, 4 overdue |
 | Annual Plan | Your activities for the year: quarter, month, date, channel, audience, owner, expected indicator, status, completion date, evidence link, notes and ECC control | 46 activities |
 | Previous Year Archive | Last year's delivered activities, to compare and build on. In the sample it's called *2026 Archive* | 31 activities from 2026 |
 | ECC Alignment | Each control in 1-9 and 1-10, how the program meets it, the linked activities (counted automatically) and the evidence to keep | 13 of 13 covered |
@@ -56,7 +57,7 @@ The Excel file works on its own for tracking, with no code: status dropdowns, st
 
 ## How to use it
 
-There are two ways. Pick the one that fits you.
+There are two ways, and it is **the same file** for both. Start in Excel and move to the platform later, or the other way round: nothing changes in the file.
 
 | | Option 1 · Excel only | Option 2 · The platform |
 |---|---|---|
@@ -97,7 +98,8 @@ Tip: use the Content Library sheet to choose the right channel. It gives the pur
 - Change the **Status** from the dropdown: New → In progress → Completed. Use Postponed or Cancelled when needed. Each status gets its own color.
 - When an activity is completed, enter the **Completion date**, add the **Reference link** to the evidence and write a short **Note**.
 - **Keep an evidence folder.** Create one folder (Google Drive or SharePoint) with a subfolder for each quarter, and save in it the proof of each activity: the published content, a screenshot of the email or screen, the attendance list, the survey results or the review report. Paste the link of each file or subfolder in the *Reference link* column. This is what the auditor asks for under ECC.
-- An activity is **overdue** when its planned date has passed and it is not completed, postponed or cancelled. Check these first every week.
+- An activity is **overdue** when its planned date has passed and it is not completed, postponed or cancelled. It turns **red** in the plan automatically. Check these first every week.
+- Open the **Tracking Dashboard** to see the completion rate, overdue and upcoming activities, and progress by quarter and channel. It uses today's date automatically.
 
 **5. Check ECC coverage**
 
@@ -111,7 +113,7 @@ The ECC Alignment sheet counts the activities linked to each control from the *E
 
 ### Option 2 · Build the same platform (Google Apps Script)
 
-The platform reads the Arabic Excel file. Edit the file freely (activities, dates, statuses and notes), but keep the sheet names and column titles as they are so the platform can read them.
+The platform reads the Arabic Excel file and ignores the Tracking Dashboard sheet, so the two work side by side. In Google Sheets the dashboard numbers work, but the colored bars do not show. Edit the file freely (activities, dates, statuses and notes), but keep the sheet names and column titles as they are so the platform can read them.
 
 **1. Prepare the sheet**
 
