@@ -31,7 +31,7 @@ The template is one file in two languages, Arabic and English, with the same con
 
 **With the platform (optional)**
 
-1. Download the **Arabic template** (the platform reads the Arabic version only).
+1. Download the template **in either language**. The platform shows it in Arabic and English.
 2. Upload it to Google Drive, right-click it → **Open with** → **Google Sheets**.
 3. Choose **File** → **Save as Google Sheets**.
 4. Add the code from the [`apps-script`](apps-script/) folder under Extensions → Apps Script.
