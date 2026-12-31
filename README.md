@@ -33,6 +33,14 @@ A compliance tracker for 8 sets of NCA (National Cybersecurity Authority) contro
 - **Excel:** [Sample](https://raseel-almutairi.github.io/portfolio/nca-tool/NCA_Compliance_Register_Sample.xlsx) · [Blank](https://raseel-almutairi.github.io/portfolio/nca-tool/NCA_Compliance_Register_Blank.xlsx)
 - **Power BI:** [Report (PDF)](https://raseel-almutairi.github.io/portfolio/nca-powerbi/5_Sample_Report.pdf) · [Files](nca-powerbi/)
 
+## 3. Cybersecurity Awareness Program Platform (new)
+
+An annual awareness program aligned with NCA ECC 1-9 and 1-10 (46 activities, 13 channels, 4 specialized workshops), run from Google Sheets and tracked in a bilingual Google Apps Script platform: progress and overdue items, evidence, 2026 vs 2027 impact indicators, and automated design requests and surveys.
+<img src="awareness-platform/screenshot.png" alt="Cybersecurity awareness program platform">
+
+- [Open the platform](https://raseel-almutairi.github.io/portfolio/awareness-platform/) · [Details](awareness-platform/)
+- **Excel:** Sample ([EN](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Sample_EN.xlsx) · [AR](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Sample_AR.xlsx)) · Blank ([EN](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_EN.xlsx) · [AR](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_AR.xlsx))
+
 > The web tools are for display only. For real use, download the blank Excel files. These are personal initiatives and do not replace the assessments of the NCA or SAMA.
 
 ---
@@ -66,5 +74,12 @@ A compliance tracker for 8 sets of NCA (National Cybersecurity Authority) contro
 - [عرض الأداة](https://raseel-almutairi.github.io/portfolio/nca-tool/) · [التفاصيل](nca-tool/)
 - **Excel:** [نموذجي](https://raseel-almutairi.github.io/portfolio/nca-tool/NCA_Compliance_Register_Sample.xlsx) · [فارغ](https://raseel-almutairi.github.io/portfolio/nca-tool/NCA_Compliance_Register_Blank.xlsx)
 - **Power BI:** [التقرير (PDF)](https://raseel-almutairi.github.io/portfolio/nca-powerbi/5_Sample_Report.pdf) · [الملفات](nca-powerbi/)
+
+### 3. منصة برنامج التوعية بالأمن السيبراني (جديد)
+
+برنامج توعية سنوي متوافق مع ضوابط ECC 1-9 و1-10 (46 نشاطًا عبر 13 قناة و4 ورش متخصصة)، يُدار من Google Sheets ويُتابَع في منصة Google Apps Script بالعربي والإنجليزي: نسبة الإنجاز والمتأخر، والأدلة، ومؤشرات الأثر بين 2026 و2027، وطلبات التصميم والاستبيانات التلقائية.
+
+- [عرض المنصة](https://raseel-almutairi.github.io/portfolio/awareness-platform/) · [التفاصيل](awareness-platform/README_AR.md)
+- **Excel:** نموذجي ([عربي](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Sample_AR.xlsx) · [إنجليزي](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Sample_EN.xlsx)) · فارغ ([عربي](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_AR.xlsx) · [إنجليزي](https://github.com/Raseel-Almutairi/portfolio/raw/main/awareness-platform/Awareness_Program_Blank_EN.xlsx))
 
 > أدوات الويب للعرض فقط، وللاستخدام الفعلي حمّل نسخ Excel الفارغة. هذه الأعمال اجتهاد شخصي ولا تغني عن تقييم الهيئة الوطنية للأمن السيبراني أو ساما.
