@@ -51,4 +51,6 @@ Example: the link in the sheet, then the **Evidence** button in the activity lis
 
 <img src="evidence-example.png" alt="Example of evidence shown in the platform">
 
+> The published code is the display version: it shows the dashboard, activities and evidence. Emailed design requests, the automatic Google Forms survey and daily alerts are in the full version, which is not published. You can use the questions in the Awareness Survey sheet to build the survey manually.
+
 > All data is fictional. This is a personal initiative and does not replace the NCA's own assessments.
