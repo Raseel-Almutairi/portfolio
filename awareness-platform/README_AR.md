@@ -12,8 +12,7 @@
 
 ## العرض
 
-- **[عرض المنصة](https://raseel-almutairi.github.io/portfolio/awareness-platform/)** · بيانات نموذجية للقراءة فقط، بالعربي والإنجليزي
-- **[عرض النسخة الحيّة على Google Apps Script](https://script.google.com/macros/s/AKfycby3lLdRTb29v6zFnUgfbYE7cDZ3LTwllojizCbyyhN3W9yUTNHNDWLeX6JfvQvmTbQklg/exec)** · نفس المنصة تعمل على Google Sheets
+- **[عرض المنصة](https://script.google.com/macros/s/AKfycby3lLdRTb29v6zFnUgfbYE7cDZ3LTwllojizCbyyhN3W9yUTNHNDWLeX6JfvQvmTbQklg/exec)** · مبنية وتعمل على Google Apps Script، وتقرأ الخطة مباشرة من Google Sheets · بيانات نموذجية، بالعربي والإنجليزي
 
 ## التحميل
 
