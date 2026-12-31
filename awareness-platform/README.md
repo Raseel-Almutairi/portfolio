@@ -27,7 +27,8 @@ The template is one file in two languages, Arabic and English, with the same con
 
 1. Download the template and fill in the **Annual Plan** sheet.
 2. Update the **Status** of each activity as you go.
-3. Open the **Tracking Dashboard** sheet to see the progress. Everything is calculated for you.
+3. When an activity is completed, paste the evidence link in the **Reference link** column.
+4. Open the **Tracking Dashboard** sheet to see the progress. Everything is calculated for you.
 
 **With the platform (optional)**
 
@@ -45,5 +46,9 @@ The platform shows an **Evidence** button next to an activity only when it has a
 2. Save the proof of each activity in it: the published content, the attendance list or the report.
 3. Share the folder with the people who open the platform (**Share** → *Anyone in your organization with the link*).
 4. Copy the link to the evidence and paste it in the activity's **Reference link** column in the Annual Plan.
+
+Example: the link in the sheet, then the **Evidence** button in the activity list, then **Open evidence** in the activity details.
+
+<img src="evidence-example.png" alt="Example of evidence shown in the platform">
 
 > All data is fictional. This is a personal initiative and does not replace the NCA's own assessments.
