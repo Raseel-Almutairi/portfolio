@@ -37,4 +37,13 @@ The template is one file in two languages, Arabic and English, with the same con
 4. Add the code from the [`apps-script`](apps-script/) folder under Extensions → Apps Script.
 5. Click **Deploy** → **New deployment** → **Web app**, and copy the link.
 
+**To show evidence in the platform**
+
+The platform shows an **Evidence** button next to an activity only when it has a link, so set up an evidence folder:
+
+1. Create a Google Drive folder called “Awareness evidence”, with a subfolder for each quarter.
+2. Save the proof of each activity in it: the published content, the attendance list or the report.
+3. Share the folder with the people who open the platform (**Share** → *Anyone in your organization with the link*).
+4. Copy the link to the evidence and paste it in the activity's **Reference link** column in the Annual Plan.
+
 > All data is fictional. This is a personal initiative and does not replace the NCA's own assessments.
