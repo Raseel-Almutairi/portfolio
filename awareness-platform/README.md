@@ -35,7 +35,7 @@ The blank template and the sample file have the same sheets. The sample is fille
 | Sheet | What it is for | In the sample |
 |---|---|---|
 | Overview | Program indicators (calculated), document details and the file contents | Nova Tech, 2027 |
-| Tracking Dashboard | Completion rate, overdue and upcoming activities, status breakdown, progress by quarter and by channel, and ECC coverage. All formulas, nothing to type | 59% complete, 4 overdue |
+| Tracking Dashboard | Completion rate, overdue and upcoming activities, status breakdown, progress by quarter and by channel, and ECC coverage. All formulas, nothing to type | 27 of 46 completed, 4 overdue |
 | Annual Plan | Your activities for the year: quarter, month, date, channel, audience, owner, expected indicator, status, completion date, evidence link, notes and ECC control | 46 activities |
 | Previous Year Archive | Last year's delivered activities, to compare and build on. In the sample it's called *2026 Archive* | 31 activities from 2026 |
 | ECC Alignment | Each control in 1-9 and 1-10, how the program meets it, the linked activities (counted automatically) and the evidence to keep | 13 of 13 covered |
