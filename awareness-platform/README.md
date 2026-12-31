@@ -63,11 +63,11 @@ There are two ways to use the template:
 3. Fill in the Annual Plan: activities, dates, channels, audiences and owners.
 4. Update the status of each activity from the dropdown as you go. Colors and ECC coverage update automatically.
 
-**Option 2 · With the platform (Google Apps Script)**
+**Option 2 · Build the same platform (Google Apps Script)**
 
-The [`apps-script`](apps-script/) folder holds the display-only version used for this portfolio. It only reads the sheet: no email, Drive or Forms access.
+The [`apps-script`](apps-script/) folder holds the platform code (display-only version: it only reads the sheet, with no email, Drive or Forms access). Edit the Excel freely: activities, dates, statuses and notes. Keep the sheet and column names so the platform can read them.
 
-1. Upload the Arabic sample file to Google Drive and open it with Google Sheets.
+1. Upload the Arabic Excel file (blank or sample) to Google Drive and open it with Google Sheets.
 2. Open Extensions → Apps Script, paste `Code.gs` and add an HTML file named `Index` with `Index.html`.
 3. In `Code.gs`, replace `PUT_YOUR_SHEET_ID_HERE` with the sheet ID from its link.
 4. Deploy → New deployment → Web app. Execute as: Me. Who has access: Anyone.
