@@ -147,6 +147,11 @@ td.esc{font-size:12px;font-weight:600} td.esc small{display:block;color:var(--mu
 td.t{min-width:260px;white-space:pre-line} td.w{min-width:200px;white-space:pre-line}
 .dl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px} .dl a{border:1px solid var(--line);border-radius:999px;padding:4px 12px;text-decoration:none;font-size:13px}
 .cnt{color:var(--muted);font-size:12.5px;margin:0 0 8px}
+:root{--bg:#1E160D;--panel:#2A1F13;--panel2:#33261A;--line:#4A3826;--ink:#F3EADB;--muted:#C2AD8F;--accent:#D9955E;--na:#7D6B55}
+:root[data-theme="light"]{--bg:#F7F1E6;--panel:#FFFFFF;--panel2:#FBF6EC;--line:#E3D6C0;--ink:#3B2A17;--muted:#7A6348;--accent:#A85F2C;--na:#9A8A74}
+:root[data-theme="light"] h1{color:#5A3E1B}
+:root[data-theme="light"] tr.g td{background:#F3EADB}
+:root[data-theme="light"] .tabs a[aria-current="page"]{color:#5A3E1B}
 .tp{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-weight:600;font-size:12.5px;color:var(--accent);margin-top:4px;white-space:normal;min-width:140px;line-height:1.4}
 .evi{margin:0 0 6px;padding-left:8px;border-left:2px solid var(--line)} .evi.fo{border:0;padding:0;color:var(--muted);font-family:var(--mono);font-size:12px}
 h1 .ar{display:block;font-size:.8em;margin-top:4px;text-align:left}
@@ -183,8 +188,7 @@ h1 .ar{display:block;font-size:.8em;margin-top:4px;text-align:left}
 (function(){ var b=document.getElementById("themebtn"), root=document.documentElement;
  function set(t){ root.dataset.theme=t; b.textContent=t==="light"?"Dark mode":"Light mode"; b.setAttribute("aria-pressed",t==="light"); }
  var saved=null; try{ saved=localStorage.getItem("sama-theme"); }catch(e){}
- var sys="dark"; try{ if(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches) sys="light"; }catch(e){}
- set(saved==="light"||saved==="dark"?saved:sys);
+ set(saved==="dark"?"dark":"light");
  b.addEventListener("click",function(){ var t=root.dataset.theme==="light"?"dark":"light"; set(t); try{ localStorage.setItem("sama-theme",t); }catch(e){} });
 })();
 </script>
