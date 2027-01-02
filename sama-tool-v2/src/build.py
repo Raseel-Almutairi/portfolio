@@ -52,10 +52,10 @@ DOM_AR = {"Leadership & Governance": "القيادة والحوكمة", "Risk Ma
 F = "Arial"
 fnt = lambda sz=10, b=False, c="1A1A1A": Font(name=F, size=sz, bold=b, color=c)
 fill = lambda h: PatternFill("solid", fgColor=h)
-NAVY, BLUE, BAND = fill("0B1524"), fill("1F3A68"), fill("E8EEF7")
-INPUT, CALC = fill("FFF8E1"), fill("F4F4F4")
+NAVY, BLUE, BAND = fill("5A3E1B"), fill("5A3E1B"), fill("F3EADB")
+INPUT, CALC = fill("FBF6EC"), fill("F4F2EE")
 GREEN, AMBER, RED = fill("C6EFCE"), fill("FFEB9C"), fill("FFC7CE")
-thin = Side(style="thin", color="D0D0D0"); BOX = Border(left=thin, right=thin, top=thin, bottom=thin)
+thin = Side(style="thin", color="DDCFB6"); BOX = Border(left=thin, right=thin, top=thin, bottom=thin)
 WRAP = Alignment(wrap_text=True, vertical="top")
 MID = Alignment(wrap_text=True, vertical="center", horizontal="center")
 
@@ -94,7 +94,7 @@ banner(gw, len(g_cols), "2. Gaps: SAMA review · الفجوات: مراجعة س
        "يطلع هنا الفجوات بس (الفلتر على عمود النتيجة يخفي الضوابط اللي وصلت المطلوب، وبعد أي تعديل اضغطوا Data ثم Reapply). ساما تراجع التسليم، وتكتب ملاحظتها، ومستواها إذا أقل، وتحدد مهلة للرد. وقبل المهلة تردون بالأدلة الداعمة، وإذا ما عندكم أدلة تكتبون خطة تصحيحية بتاريخ وأولوية (P1 خطر عالي ويتقفل أول · P2 متوسط · P3 منخفض).")
 asw.merge_cells(start_row=4, start_column=1, end_row=4, end_column=len(sa_cols))
 c = asw.cell(4, 1, "SAMA maturity levels · مستويات ساما:   0 Non-existent · غير موجود   |   1 Ad-hoc · عشوائي   |   2 Repeatable but informal · متكرر غير رسمي   |   3 Structured and formalized · منظم وموثق (KPI)   |   4 Managed and measurable · مُدار وقابل للقياس (KRI)   |   5 Adaptive · متكيّف")
-c.font = fnt(10, True, "1F3A68"); c.fill = BAND; c.alignment = Alignment(vertical="center", wrap_text=True); asw.row_dimensions[4].height = 26
+c.font = fnt(10, True, "5A3E1B"); c.fill = BAND; c.alignment = Alignment(vertical="center", wrap_text=True); asw.row_dimensions[4].height = 26
 gw.row_dimensions[2].height = 62; gw.row_dimensions[3].height = 62
 HR = 5
 for ws, cl in ((asw, sa_cols), (gw, g_cols)):
@@ -111,7 +111,7 @@ for dom, sid, sname in subs:
     band_row[sid] = r
     for ws, ncol in ((asw, len(sa_cols)), (gw, len(g_cols))):
         ws.merge_cells(start_row=r, start_column=1, end_row=r, end_column=ncol)
-        c = ws.cell(r, 1, f"{sid}  {sname}  ·  {dom}  ·  {DOM_AR[dom]}"); c.font = fnt(10.5, True, "1F3A68")
+        c = ws.cell(r, 1, f"{sid}  {sname}  ·  {dom}  ·  {DOM_AR[dom]}"); c.font = fnt(10.5, True, "5A3E1B")
         c.alignment = Alignment(vertical="center")
         for k in range(1, ncol + 1): ws.cell(r, k).fill = BAND; ws.cell(r, k).border = BOX
         ws.row_dimensions[r].height = 22
@@ -213,7 +213,7 @@ for dom, sid, sname in subs:
             c = asw.cell(r, k); c.border = BOX; c.font = fnt(9.5, k == 1)
             c.alignment = MID if k in (1, 3, 4, 7, 8) else WRAP
             if k in (4, 5, 6): c.fill = INPUT
-            elif k in (7, 8, 9): c.fill = fill("DDEBF7")
+            elif k in (7, 8, 9): c.fill = fill("EFE3CE")
             elif k == 3: c.fill = CALC
         for k in range(1, len(g_cols) + 1):
             c = gw.cell(r, k); c.border = BOX; c.font = fnt(9.5, k == 1, "1A1A1A" if k > 4 else "444444")
@@ -252,7 +252,7 @@ cf.add(rg, FormulaRule(formula=[f'LEFT(E{HR+1},1)="✗"'], fill=RED))
 cf.add(f"K{HR+1}:K{LAST}", CellIsRule(operator="equal", formula=['"P1"'], fill=RED))
 st = f"L{HR+1}:L{LAST}"
 cf.add(st, FormulaRule(formula=[f'LEFT(L{HR+1},2)="No"'], fill=RED))
-cf.add(st, FormulaRule(formula=[f'LEFT(L{HR+1},8)="Evidence"'], fill=fill("DDEBF7")))
+cf.add(st, FormulaRule(formula=[f'LEFT(L{HR+1},8)="Evidence"'], fill=fill("EFE3CE")))
 cf.add(st, FormulaRule(formula=[f'LEFT(L{HR+1},10)="Corrective"'], fill=GREEN))
 cf.add(st, FormulaRule(formula=[f'LEFT(L{HR+1},7)="Respond"'], fill=AMBER))
 
@@ -265,7 +265,7 @@ SAR = lambda colL: f"{SA}!${colL}${HR+1}:${colL}${LAST}"
 GAR = lambda colL: f"'2. Gaps'!${colL}${HR+1}:${colL}${LAST}"
 RES, FIN = GAR("E"), GAR("M")
 G_, A_, R_, N_ = "0AAC23", "FBB315", "DC3C3D", "9AA5B1"
-NAVYH = "1F3A68"
+NAVYH = "5A3E1B"
 banner(sm, 8, "3. Summary · الملخص",
        "A subdomain is met only when all of its controls reach the required level (SAMA's model is cumulative).",
        "المجال الفرعي يتحقق بس إذا كل ضوابطه وصلت المستوى المطلوب (نموذج ساما تراكمي).")
@@ -310,10 +310,10 @@ c.font = fnt(9, False, "555555"); c.alignment = WRAP; sm.row_dimensions[TL + 2].
 
 # number cards
 met_f = f'COUNTIF({RES},"✓*")'; gap_f = f'(COUNTIF({RES},"▲*")+COUNTIF({RES},"✗*"))'
-cards = [("Controls", "عدد الضوابط", f'=COUNT({SAR("C")})', "F2F5FA", NAVYH),
+cards = [("Controls", "عدد الضوابط", f'=COUNT({SAR("C")})', "F7F1E6", NAVYH),
          ("At required level", "وصلت المطلوب", f'={met_f}', "C6EFCE", "0A6B1C"),
          ("Gaps", "الفجوات", f'={gap_f}', "FFC7CE", "9C0006"),
-         ("At required level %", "نسبة الوصول للمطلوب", f'=IF({met_f}+{gap_f}=0,"-",TEXT({met_f}/({met_f}+{gap_f}),"0%"))', "E8EEF7", NAVYH)]
+         ("At required level %", "نسبة الوصول للمطلوب", f'=IF({met_f}+{gap_f}=0,"-",TEXT({met_f}/({met_f}+{gap_f}),"0%"))', "F3EADB", NAVYH)]
 for (en, ar, f_, bg, ink), (c1, c2) in zip(cards, [(1, 2), (3, 4), (5, 6), (7, 8)]):
     for rr_ in (7, 8):
         sm.merge_cells(start_row=rr_, start_column=c1, end_row=rr_, end_column=c2)
@@ -353,14 +353,14 @@ for ws_ in (asw, gw, sm):
 cv = wb.create_sheet("Cover", 0)
 cv.sheet_view.showGridLines = False
 for col, w in zip("ABCDE", [3, 30, 30, 30, 3]): cv.column_dimensions[col].width = w
-WHITE, SOFT = fill("FFFFFF"), fill("F5F7FA")
+WHITE, SOFT = fill("FFFFFF"), fill("F7F1E6")
 for rr_ in range(1, 24):
     for k in range(1, 6): cv.cell(rr_, k).fill = WHITE
 H = {1: 14, 2: 18, 3: 34, 4: 24, 5: 26, 6: 10, 7: 20, 8: 18, 9: 4, 10: 22, 11: 16, 12: 26, 13: 18, 14: 22, 15: 20, 16: 26, 17: 22, 18: 20, 19: 18, 20: 16, 21: 16, 22: 12}
 for k_, v in H.items(): cv.row_dimensions[k_].height = v
 for rr_ in range(2, 9):
     for k in range(2, 5): cv.cell(rr_, k).fill = NAVY
-for k in range(2, 5): cv.cell(9, k).fill = fill("1D9E75")
+for k in range(2, 5): cv.cell(9, k).fill = fill("B08D57")
 for rr_ in range(19, 23):
     for k in range(2, 5): cv.cell(rr_, k).fill = SOFT
 def line(row, text, f, rtl=False):
@@ -369,28 +369,28 @@ def line(row, text, f, rtl=False):
 line(3, "SAMA Cyber Security Framework", fnt(22, True, "FFFFFF"))
 line(4, "Self-Assessment Tool", fnt(15, False, "FFFFFF"))
 line(5, "أداة التقييم الذاتي لإطار ساما للأمن السيبراني", fnt(14, True, "FFFFFF"), rtl=True)
-line(7, "Version 2.0  ·  December 2026  ·  Based on SAMA CSF v1.0 (May 2017)", fnt(10, False, "B5D4F4"))
+line(7, "Version 2.0  ·  December 2026  ·  Based on SAMA CSF v1.0 (May 2017)", fnt(10, False, "E3CFA8"))
 line(11, "Prepared by · إعداد", fnt(9.5, False, "777777"))
 line(12, "Raseel Almutairi", fnt(16, True, NAVYH))
 line(13, "Cybersecurity GRC Specialist", fnt(10.5, False, "444444"))
 line(15, "Contents · المحتويات", fnt(11, True, NAVYH))
-LINK = fill("E6F1FB"); edge = Side(style="thin", color="B5D4F4")
+LINK = fill("F7F1E6"); edge = Side(style="thin", color="E3CFA8")
 for k, (sheet, ar) in enumerate([("1. Self-Assessment", "التقييم الذاتي"), ("2. Gaps", "الفجوات"), ("3. Summary", "الملخص")]):
     col = 2 + k
-    c = cv.cell(16, col, sheet); c.hyperlink = f"#'{sheet}'!A1"; c.font = fnt(10.5, True, "185FA5")
-    c2 = cv.cell(17, col, ar); c2.hyperlink = f"#'{sheet}'!A1"; c2.font = fnt(10, False, "185FA5")
+    c = cv.cell(16, col, sheet); c.hyperlink = f"#'{sheet}'!A1"; c.font = fnt(10.5, True, "A85F2C")
+    c2 = cv.cell(17, col, ar); c2.hyperlink = f"#'{sheet}'!A1"; c2.font = fnt(10, False, "A85F2C")
     for cc, top in ((c, True), (c2, False)):
         cc.fill = LINK; cc.alignment = MID
         cc.border = Border(left=Side(style="thin", color="FFFFFF"), right=Side(style="thin", color="FFFFFF"), top=edge if top else None, bottom=None if top else edge)
 line(20, "Personal initiative for learning and practice. It does not represent SAMA or any organization." + (" Sample data is fictional." if SAMPLE else ""), fnt(8.5, False, "777777"))
 line(21, "مبادرة شخصية للتعلم والتطبيق، ولا تمثل ساما أو أي جهة." + (" البيانات في النموذج افتراضية." if SAMPLE else ""), fnt(8.5, False, "777777"), rtl=True)
-frame = Side(style="thin", color="0B1524")
+frame = Side(style="thin", color="5A3E1B")
 for rr_ in range(2, 23):
     for k in range(2, 5):
         c = cv.cell(rr_, k); b0 = c.border
         c.border = Border(left=frame if k == 2 else b0.left, right=frame if k == 4 else b0.right,
                           top=frame if rr_ == 2 else b0.top, bottom=frame if rr_ == 22 else b0.bottom)
-cv.sheet_properties.tabColor = "0B1524"
+cv.sheet_properties.tabColor = "5A3E1B"
 cv.print_area = "A1:E23"; cv.page_setup.fitToWidth = 1; cv.sheet_properties.pageSetUpPr.fitToPage = True
 wb.active = 0
 wb.save(dst)
